@@ -11,7 +11,7 @@ The goal of XPM42 is to introduce a simple to understand format thats not a comp
 2. `Width`, `Height`, `Color count`, `Mode`
 
 ```
-Width -> The widht of the image.
+Width -> The width of the image.
 
 Height -> The height of the image.
 

@@ -3,7 +3,7 @@
 As of writing this, XPM42 is still a bit WIP 🔨 
 
 XPM is a weird format, so much so that it doesn't know if it wants to be written in C or not.
-To introduce a simple to understand format thats not a complete mess, MLX42 has its own slightly modified format for xpm images.
+The goal of XPM42 is to introduce a simple to understand format thats not a complete mess, just for MLX42.
 
 # Layout
 ## Header

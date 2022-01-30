@@ -22,7 +22,7 @@ This makes it easy to make for instance, a row of trees. They all hold the same 
 
 `instances` is simply an array of each individual instance, they hold the `x`, `y` and `z` positions of the instance,`count` tells us the element count of this array.
 
-All that is needed it call the `mlx_image_to_window` function to create a new copy. However its also possible to move the location
+All that is needed is to call the `mlx_image_to_window` function to create a new copy/instance. However its also possible to move the location
 of individual images quite easily:
 
 ```c

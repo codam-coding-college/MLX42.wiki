@@ -20,7 +20,7 @@ typedef struct s_mlx_image
 It holds the `width`, `height` and `pixels`. However images can have instances, that is, copies of itself that share the same pixel buffer.
 This makes it easy to make for instance, a row of trees. They all hold the same pixel information, just different locations.
 
-`instances` is simply an array of those instance, `count` tells us the element count of this array.
+`instances` is simply an array of each individual instance, they hold the `x`, `y` and `z` positions of the instance,`count` tells us the element count of this array.
 
 All that is needed it call the `mlx_image_to_window` function to create a new copy. However its also possible to move the location
 of individual images quite easily:

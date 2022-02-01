@@ -35,3 +35,6 @@ A list of improvements include:
     * Ability to focus the window.
     * Ability to resize the window.
 
+# Will it replace MiniLibX ?
+
+That is the goal! In regards to the 42 Network, I will try to see if this is possible, in a perfect world it would just happen. However the main concern I have witnessed is "Can I just compile my existing project with this?" to which the answer is a _No_. There are too many function prototype differences to make a proper "drag & drop" replacement, it is however not too much work to convert an existing project, depending on how it was made.

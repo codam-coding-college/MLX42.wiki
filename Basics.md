@@ -46,7 +46,35 @@ int32_t	main(void)
 	mlx_terminate(mlx);
 	return (EXIT_SUCCESS);
 }
-``
+```
+
+## Making an image
+
+To learn more about images go to the [image](https://github.com/W2Codam/MLX42/wiki/Images) section.
+
+```c
+#include "MLX42/MLX42.h"
+#include <stdlib.h>
+#include <stdio.h>
+#define WIDTH 256
+#define HEIGHT 256
+
+static t_mlx_image *g_img;
+
+int32_t	main(void)
+{
+	t_mlx	*mlx;
+
+	mlx = mlx_init(WIDTH, HEIGHT, "MLX42", true);
+	if (!mlx)
+		exit(EXIT_FAILURE);
+        g_img = mlx_new_image(mlx, 128, 128)    // Creates a new image.
+        mlx_image_to_window(mlx, g_img, 0, 0);  // Adds an image to the render queue.
+	mlx_loop(mlx);
+	mlx_terminate(mlx);
+	return (EXIT_SUCCESS);
+}
+```
 
 ## Putting a single pixel
 

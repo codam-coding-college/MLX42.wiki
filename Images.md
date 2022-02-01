@@ -4,6 +4,8 @@ Images are essentially just OpenGL textures with a simple to use interface. They
 
 ## How do they work?
 
+In MLX, the behaviour of the image functions work almost similarly to minilibx.
+
 An image on its own is very simple:
 ```c
 typedef struct s_mlx_image
@@ -31,7 +33,13 @@ img->instances[0].x += 5;
 img->instances[0].y += 5;
 ```
 
+### Extra
+
 All that is needed is to simply change the values and MLX will handle the rest of updating the position.
+Internally this is via a render queue, anytime the `mlx_image_to_window` function is used, a new entry is added into a linked list.
+Every frame MLX will iterate over this linked list and execute a drawcall to draw that image onto the window.
+
+An improvement to this rendering could be to add batched rendering.
 
 ## Functions
 
@@ -43,6 +51,11 @@ t_mlx_image	*mlx_new_image(t_mlx *mlx, uint16_t width, uint16_t height)
 ```c
 // Creates a new instance/copy of an already existing image.
 void	mlx_image_to_window(t_mlx_image *img, int32_t x, int32_t y, int32_t z)
+```
+
+```c
+// Deletes an image and removes it from the render queue.
+void	mlx_delete_image(t_mlx *mlx, t_mlx_image *image)
 ```
 
 MLX42 works similarly to minilibx in regards to how images are drawn onto the window.

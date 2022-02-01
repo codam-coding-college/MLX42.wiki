@@ -24,7 +24,7 @@ typedef struct s_mlx
 
 ### Inner workings
 
-Internally `mlx_init()` does a whole bunch of stuff, mainly it creates the OpenGL window hints, creates a window context and also compiles the shaders. It also declares the vertexattribute layout (Describes what kind of data vertices store) in the case of MLX only the `vertex position` and `uv` coordinates. Vertex color information is just redundant in this case. Finally it also creates the vertex buffer object and array.
+Internally `mlx_init()` does a whole bunch of stuff, mainly it creates the OpenGL window hints, creates a window context and also compiles the shaders. It also declares the vertexattribute layout (Describes what kind of data vertices store) in the case of MLX only the `vertex position` and `uv` coordinates matter. Vertex color information is just redundant in this case. Finally it also creates the vertex buffer object and array.
 
 The reason the window pointer exists outside of the context object is mainly for convinience of the developer of MLX, most other stuff like the `VBO`, `VAO` & `Shaderprogram` are stored in the context object.
 

@@ -7,6 +7,47 @@ very simple 2D game!
 
 ## Making a simple window
 
+To make a window there are two components, initilization and the loop.
+
+Initilization leads to the creation of the mlx handle which contains relevant information regarding the graphics interface.
+
+```c
+typedef struct s_mlx
+{
+    void	*window;    // Window pointer, only really relevant to MLX itself.
+    void	*context;   // Abstracted data only relevant to MLX & OpenGL.
+    int32_t	width;      // The current width of the window, gets updated on resize.
+    int32_t	height;     // The current height of the window, gets updated on resize.
+    double	delta_time; // The time it took to draw the last frame, useful to interpolations.
+}   t_mlx;
+```
+
+### Inner workings
+
+Internally `mlx_init()` does a whole bunch of stuff, mainly it creates the OpenGL window hints, creates a window context and also compiles the shaders. It also declares the vertexattribute layout (Describes what kind of data vertices store) in the case of MLX only the `vertex position` and `uv` coordinates. Vertex color information is just redundant in this case. Finally it also creates the vertex buffer object and array.
+
+### Example
+
+```c
+#include "MLX42/MLX42.h"
+#include <stdlib.h>
+#include <stdio.h>
+#define WIDTH 256
+#define HEIGHT 256
+
+int32_t	main(void)
+{
+	t_mlx	*mlx;
+
+	mlx = mlx_init(WIDTH, HEIGHT, "MLX42", true);
+	if (!mlx)
+		exit(EXIT_FAILURE);
+	mlx_loop(mlx);
+	mlx_terminate(mlx);
+	return (EXIT_SUCCESS);
+}
+``
+
 ## Putting a single pixel
 
 ## Adding hooks

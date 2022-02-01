@@ -16,6 +16,7 @@ MLX42 aims to broaden documentation with this wiki section serving as the focal 
 
 A list of improvements include:
 * It is norme
+* It is easy and straight-forward to install & compile.
 * It is cross-platform (Linux, Windows & MacOS)
 * Error handling, no more straight up segfaults.
 * Clear and understandable English written documentation.

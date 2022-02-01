@@ -62,7 +62,7 @@ MLX42 works similarly to minilibx in regards to how images are drawn onto the wi
 
 ## Example
 
-Example will create a new image and randomize its pixels everyframe.
+Example will create a new image and randomize its pixels every frame.
 
 ```c
 #include "MLX42/MLX42.h"

@@ -26,6 +26,8 @@ typedef struct s_mlx
 
 Internally `mlx_init()` does a whole bunch of stuff, mainly it creates the OpenGL window hints, creates a window context and also compiles the shaders. It also declares the vertexattribute layout (Describes what kind of data vertices store) in the case of MLX only the `vertex position` and `uv` coordinates. Vertex color information is just redundant in this case. Finally it also creates the vertex buffer object and array.
 
+The reason the window pointer exists outside of the context object is mainly for convinience of the developer of MLX, most other stuff like the `VBO`, `VAO` & `Shaderprogram` are stored in the context object.
+
 ### Example
 
 ```c
@@ -79,6 +81,29 @@ int32_t	main(void)
 
 ## Putting a single pixel
 
-## Adding hooks
 
-## Making an image move
+```c
+#include "MLX42/MLX42.h"
+#include <stdlib.h>
+#include <stdio.h>
+#define WIDTH 256
+#define HEIGHT 256
+
+static t_mlx_image *g_img;
+
+int32_t	main(void)
+{
+	t_mlx	*mlx;
+
+	mlx = mlx_init(WIDTH, HEIGHT, "MLX42", true);
+	if (!mlx)
+		exit(EXIT_FAILURE);
+        g_img = mlx_new_image(mlx, 128, 128)     // Creates a new image.
+        mlx_image_to_window(mlx, g_img, 0, 0);   // Adds an image to the render queue.
+        mlx_putpixel(g_img, 64, 64, 0xFFFFFF00); // Single white pixel in the middle.
+	mlx_loop(mlx);
+	mlx_delete_image(mlx, g_img); // Once the application request an exit, cleanup.
+	mlx_terminate(mlx);
+	return (EXIT_SUCCESS);
+}
+```

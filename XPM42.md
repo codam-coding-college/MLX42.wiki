@@ -1,9 +1,10 @@
 # XPM42
 
-As of writing this, XPM42 is still a bit WIP 🔨 
+MLX42, like MiniLibX offers built-in support for the XPM format however it implements its own variation of it due to design conflicts regarding the XPM3 variant. XPM overall is a weird format, so much so that it doesn't know if it wants to be written in C or not.
 
-XPM is a weird format, so much so that it doesn't know if it wants to be written in C or not.
-The goal of XPM42 is to introduce a simple to understand format thats not a complete mess, just for MLX42.
+The goal of XPM42 is to introduce a simple to understand format that's not a complete mess.
+
+XPM42 supports up to 255 unique characters for individual pixel colors. It also supports transparency via an RGBA8 format in a hexadecimal representation.
 
 # Layout
 ## Header

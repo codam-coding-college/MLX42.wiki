@@ -10,6 +10,20 @@ XPM42 supports up to 255 unique characters for individual pixel colors. It also 
 
 The file format looks like this:
 
+```
+!XPM42            <- File decleration
+16 7 2 c          <- Width | Height | Color count | Mode (C: Color or M: Monochrome)
+* #FF0000FF       <- Entry always: <Char> <Space> <Hexadecimal>
+. #00000000
+**..*...........  <- Literal pixel data
+*.*.*...........
+**..*..**.**..**
+*.*.*.*.*.*..*.*
+**..*..**.*...**
+...............*
+.............**.
+```
+
 
 ## Header
 1. `!XPM42` file type declaration.

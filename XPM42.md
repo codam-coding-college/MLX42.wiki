@@ -4,7 +4,7 @@ MLX42, like MiniLibX offers built-in support for the XPM format however it imple
 
 The goal of XPM42 is to introduce a simple to understand format that's not a complete mess.
 
-XPM42 supports up to 255 unique characters for individual pixel colors. It also supports transparency via an RGBA8 format in a hexadecimal representation.
+XPM42 supports up to 255 unique characters for individual pixel colors. It also supports transparency via an RGBA8 format in a hexadecimal representation. It does however NOT support `Many-color encoding` e.g: `.X #00000000`
 
 # Layout
 

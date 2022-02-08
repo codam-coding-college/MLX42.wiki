@@ -6,6 +6,8 @@ The goal of XPM42 is to introduce a simple to understand format that's not a com
 
 XPM42 supports up to 255 unique characters for individual pixel colors. It also supports transparency via an RGBA8 format in a hexadecimal representation. It does however NOT support `Many-color encoding` e.g: `.X #00000000`
 
+Conversion from XPM3 to XPM42 can be a bit tedious but should be straightforward. However a converter is not yet available.
+
 # Layout
 
 The file format looks like this:

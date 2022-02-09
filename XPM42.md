@@ -13,7 +13,7 @@ The file format looks like this:
 ```
 !XPM42            <- File decleration
 16 7 2 1 c        <- Width | Height | Color count | Characters per Pixel | Mode (C: Color or M: Monochrome)
-* #FF0000FF       <- Entry always: <Char> <Space> <Hexadecimal> Colors MUST have all four channels (RGBA) present
+* #FF0000FF       <- Entry always: <Char> <Space> <Hexadecimal> Colors MUST have all four channels (RGBA)
 . #00000000
 **..*...........  <- Literal pixel data
 *.*.*...........

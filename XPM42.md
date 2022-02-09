@@ -4,7 +4,8 @@ MLX42, like MiniLibX offers built-in support for the XPM format however it imple
 
 The goal of XPM42 is to introduce a simple to understand format that's not a complete mess.
 
-Conversion from XPM3 to XPM42 can be a bit tedious but should be straightforward. However a converter is not yet available.
+To convert an XPM3 file to XPM42 download you can download this python script [here](https://gofile.io/d/Zw10kv). Credits and Thanks to [TheBriar](https://github.com/TheBriar).
+
 
 # Layout
 

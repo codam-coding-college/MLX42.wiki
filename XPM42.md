@@ -1,8 +1,8 @@
 # XPM42
 
-MLX42, like MiniLibX offers built-in support for the XPM format however it implements its own variation of it due to design conflicts regarding the XPM3 variant. XPM overall is a weird format, so much so that it doesn't know if it wants to be written in C or not.
-
 The goal of XPM42 is to introduce a simple to understand format that's not a complete mess.
+
+MLX42, like MiniLibX offers built-in support for the XPM format however it implements its own variation of it due to design conflicts regarding the XPM3 variant. XPM overall is a weird format, so much so that it doesn't know if it wants to be written in C or not.
 
 To convert an XPM3 file to XPM42 you can use the python script in the tools directory.
 

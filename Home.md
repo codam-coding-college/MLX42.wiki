@@ -4,7 +4,7 @@ Welcome to the MLX42 wiki!
 
 MLX42 is what I deem the successor to the stale and outdated MiniLibX. 
 
-MiniLibX was written (based on header dates) by Charlie Root and later updated by Olivier Crouzet more than a decade ago. The problem with that library is that the styling is completely out of place, it isn't norme, the documentation is not even existent, no malloc protection or any form of error handling just glorious segfaults and non-sense design decisions plague the library including the inability to run it on any platform, making the using of that library a chore.
+MiniLibX was written (based on header dates) by Charlie Root and later updated by Olivier Crouzet, who is the Head of Pedagogy @ 42, more than a decade ago. The problem with that library is that the styling is completely out of place, it isn't norme, the documentation is not even existent, no malloc protection or any form of error handling just glorious segfaults and non-sense design decisions plague the library including the inability to run it on any platform, making the using of that library a chore.
 
 Most of my 42 peers simply stated that "it is what it is" once I discovered this library. However, personally, I refused to let this cycle continue. So I made it my goal that during one of many Lockdowns to start exploring OpenGL in order to finally fix and replace this grave issue.
 

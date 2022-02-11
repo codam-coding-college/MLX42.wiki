@@ -1,17 +1,15 @@
 # XPM42
 
-The goal of XPM42 is to introduce a simple to understand format that's not a complete mess.
+XPM42 is MLX42's own custom modified format in order to replace the outdated and messy XPM3 format. XPM42 is very similar to XPM3 (which is very similar to XPM2, surprise surprise!) so conversion is straight forward just basically just simplified.
 
-MLX42, like MiniLibX offers built-in support for the XPM format however it implements its own variation of it due to design conflicts regarding the XPM3 variant. XPM overall is a weird format, so much so that it doesn't know if it wants to be written in C or not.
-
-To convert an XPM3 file to XPM42 you can use the python script in the tools directory.
+XPM overall is a weird format, and introduces some artefacts due to color limitation but if you want to convert an XPM3 file to XPM42 you can use the python script in the tools directory.
 
 # Layout
 
 The file format looks like this:
 
 ```
-!XPM42            <- File decleration
+!XPM42            <- File declaration
 16 7 2 1 c        <- Width | Height | Color count | Characters per Pixel | Mode (C: Color or M: Monochrome)
 * #FF0000FF       <- Entry always: <Char> <Space> <Hexadecimal> Colors MUST have all four channels (RGBA)
 . #00000000
@@ -26,3 +24,7 @@ The file format looks like this:
 # Example
 
 ![Example](https://user-images.githubusercontent.com/63303990/153011476-b748397c-d52f-42b1-929b-de4513a275ef.png)
+
+# Utility
+
+MLX offers a few simple tools and functions to use XPM42, you can draw multiple XPMs on a single image or import an XPM directly as an image. Once an XPM is drawn it can be safely deleted.

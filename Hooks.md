@@ -5,6 +5,16 @@ They also serve to intercept certain key presses such as scrolling or pressing e
 
 ## Scroll hook
 ```c
+
+/**
+ * Callback function used to handle scrolling.
+ * 
+ * @param[in] x The mouse x delta.
+ * @param[in] y The mouse y delta.
+ * @param[in] param Additional parameter to pass onto the function.
+ */
+typedef void (*	t_mlx_scrollfunc)(double xdelta, double ydelta, void *param);
+
 /**
  * This function sets the scroll callback, which is called when a scrolling 
  * device is used, such as a mouse wheel.
@@ -18,6 +28,16 @@ void		mlx_scroll_hook(t_mlx *mlx, t_mlx_scrollfunc func, void *param);
 
 ## Key hook
 ```c
+
+/**
+ * Callback function used to handle key presses.
+ * 
+ * @param[in] key The key/keycode that was pressed.
+ * @param[in] action The action is either MLX_PRESS, MLX_REPEAT or MLX_RELEASE. 
+ * @param[in] param Additional parameter to pass onto the function.
+ */
+typedef void (*	t_mlx_keyfunc)(t_keys key, t_action action, void *param);
+
 /**
  * This function sets the key callback, which is called when a key is pressed
  * on the keyboard. Useful for single key press detection.

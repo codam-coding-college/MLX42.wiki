@@ -23,7 +23,7 @@ typedef void (*	t_mlx_scrollfunc)(double xdelta, double ydelta, void *param);
  * @param[in] func The scroll wheel callback function.
  * @param[in] param An additional optional parameter.
  */
-void		mlx_scroll_hook(t_mlx *mlx, t_mlx_scrollfunc func, void *param);
+void mlx_scroll_hook(t_mlx *mlx, t_mlx_scrollfunc func, void *param);
 ```
 
 ## Key hook
@@ -46,7 +46,7 @@ typedef void (*	t_mlx_keyfunc)(t_keys key, t_action action, void *param);
  * @param[in] func The key press callback function.
  * @param[in] param An additional optional parameter.
  */
-void		mlx_key_hook(t_mlx *mlx, t_mlx_keyfunc func, void *param);
+void mlx_key_hook(t_mlx *mlx, t_mlx_keyfunc func, void *param);
 ```
 
 ## Generic Hook
@@ -59,5 +59,5 @@ void		mlx_key_hook(t_mlx *mlx, t_mlx_keyfunc func, void *param);
  * @param[in] param The parameter to pass onto the function.
  * @returns Wether the hook was added successfuly. 
  */
-bool		mlx_loop_hook(t_mlx *mlx, void (*f)(void *), void *param);
+bool mlx_loop_hook(t_mlx *mlx, void (*f)(void *), void *param);
 ```

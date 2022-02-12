@@ -21,6 +21,10 @@ The file format looks like this:
 ...............*
 .............**.
 ```
+# Inner workings
+
+Reading a XPM42 does a whole bunch of stuff but in essence it reads the file header and inserts each color entry into a hash table for fast lookups of the color value, the hash used is FNV-1a, why ? Because its an easy to use hash and also my favorite. After the header is read and the color values are inserted into the table each line is then read and each character is proccessed and inserted into the pixel buffer of the XPM.
+
 # Example
 
 ![Example](https://user-images.githubusercontent.com/63303990/153011476-b748397c-d52f-42b1-929b-de4513a275ef.png)

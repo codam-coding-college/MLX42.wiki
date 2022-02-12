@@ -4,6 +4,7 @@ Hooks allow you to add your own functions to the main loop execution of the prog
 
 These are the existing hooks:
 
+## Scroll hook
 ```c
 /**
  * This function sets the scroll callback, which is called when a scrolling 
@@ -16,6 +17,7 @@ These are the existing hooks:
 void		mlx_scroll_hook(t_mlx *mlx, t_mlx_scrollfunc func, void *param);
 ```
 
+## Key hook
 ```c
 /**
  * This function sets the key callback, which is called when a key is pressed
@@ -28,6 +30,7 @@ void		mlx_scroll_hook(t_mlx *mlx, t_mlx_scrollfunc func, void *param);
 void		mlx_key_hook(t_mlx *mlx, t_mlx_keyfunc func, void *param);
 ```
 
+## Generic Hook
 ```c
 /**
  * Adds a function hook to the main loop. Aka, executes a function per frame.

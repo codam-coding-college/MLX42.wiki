@@ -30,6 +30,9 @@ void mlx_scroll_hook(t_mlx *mlx, t_mlx_scrollfunc func, void *param);
 
 _If you get any compiler warnings from the keyhook function you can safely ignore those, this is caused by norme..._
 
+Keep in mind that if you want fast detection of keyinput it is recommended to use a generic hook in combination with `mlx_is_key_down`
+this will give you a much faster response and execution of whatever it is you want to do if a key is down compared to a key hook. This is due to the glfw library used.
+
 ```c
 
 /**

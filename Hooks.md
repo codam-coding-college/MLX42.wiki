@@ -27,6 +27,9 @@ void mlx_scroll_hook(t_mlx *mlx, t_mlx_scrollfunc func, void *param);
 ```
 
 ## Key hook
+
+_If you get any compiler warnings from the keyhook function you can safely ignore those, this is caused by norme..._
+
 ```c
 
 /**

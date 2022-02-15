@@ -33,6 +33,8 @@ _If you get any compiler warnings from the keyhook function you can safely ignor
 Keep in mind that if you want fast detection of keyinput it is recommended to use a generic hook in combination with `mlx_is_key_down`
 this will give you a much faster response and execution of whatever it is you want to do if a key is down compared to a key hook. This is due to the glfw library used.
 
+Use a key hook if you want single key press detection or slightly slower execution when pressing a key using `MLX_REPEAT`, the choice is yours.
+
 ```c
 
 /**
@@ -56,6 +58,9 @@ void mlx_key_hook(t_mlx *mlx, t_mlx_keyfunc func, void *param);
 ```
 
 ## Generic Hook
+
+Generic hooks execute each frame and are useful for stuff that needs to be updated every frame.
+
 ```c
 /**
  * Adds a function hook to the main loop. Aka, executes a function per frame.
@@ -63,7 +68,7 @@ void mlx_key_hook(t_mlx *mlx, t_mlx_keyfunc func, void *param);
  * @param[in] mlx The MLX instance handle.
  * @param[in] f The function.
  * @param[in] param The parameter to pass onto the function.
- * @returns Wether the hook was added successfuly. 
+ * @returns Wether the hook was added successfully. 
  */
 bool mlx_loop_hook(t_mlx *mlx, void (*f)(void *), void *param);
 ```

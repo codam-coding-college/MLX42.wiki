@@ -1,4 +1,4 @@
-# Hoosk in MLX42
+# Hooks in MLX42
 
 Hooks allow you to add your own functions to the main loop execution of the program, aka these functions get executed every frame.
 They also serve to intercept certain key presses such as scrolling or pressing enter.

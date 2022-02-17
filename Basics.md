@@ -100,7 +100,7 @@ int32_t	main(void)
 		exit(EXIT_FAILURE);
         g_img = mlx_new_image(mlx, 128, 128)     // Creates a new image.
         mlx_image_to_window(mlx, g_img, 0, 0);   // Adds an image to the render queue.
-        mlx_putpixel(g_img, 64, 64, 0xFFFFFF00); // Single white pixel in the middle.
+        mlx_putpixel(g_img, 64, 64, 0xFFFFFFFF); // Single white pixel in the middle.
 	mlx_loop(mlx);
 	mlx_delete_image(mlx, g_img); // Once the application request an exit, cleanup.
 	mlx_terminate(mlx);

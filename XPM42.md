@@ -1,6 +1,6 @@
 # XPM42
 
-XPM42 is MLX42's own custom modified format in order to replace the outdated and messy XPM3 format. XPM42 is very similar to XPM3 (which is very similar to XPM2, surprise surprise!) so conversion is straight forward just basically just simplified.
+XPM42 is MLX42's own custom modified format in order to replace the outdated and messy XPM3 format. XPM42 is very similar to XPM3 (which is very similar to XPM2, surprise surprise!) so conversion is straight forward.
 
 XPM overall is a weird format, and introduces some artefacts due to color limitation but if you want to convert an XPM3 file to XPM42 you can use the python script in the tools directory.
 

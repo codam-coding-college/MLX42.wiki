@@ -2,7 +2,25 @@
 
 In computer graphics, a shader is a type of computer program used for shading in 3D/2D scenes (the production of appropriate levels of light, darkness, and color in a rendered image). MLX42 does expose the shaders and compiles them into the library for portability.
 
-![image](https://user-images.githubusercontent.com/63303990/154720349-8e295969-0677-4ea6-81e8-070f5b7049ca.png)
+```glsl
+
+// Example of shader code, GLSL is similar to C but not quite.
+
+#version 330 core
+
+layout(location = 0) in vec3 aPos;
+layout(location = 1) in vec2 aTexCoord;
+
+out vec2 TexCoord;
+uniform mat4 ProjMatrix;
+
+void main()
+{
+	gl_Position = ProjMatrix * vec4(aPos, 1.0);
+    TexCoord = aTexCoord;
+}
+
+```
 
 ## Beware
 

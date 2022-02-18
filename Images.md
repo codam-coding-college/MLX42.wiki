@@ -1,12 +1,11 @@
-# Images
+# Images, how do they work?
 
-Images are essentially just OpenGL textures with a simple to use interface. They store a buffer of pixels and are then displayed to the window.
+Images are pretty much a pixel buffers that keep track of how many copies/instances it has on the window, each instance is simply an X Y Z coordinate resulting in a plane that then displays the contents of the pixel buffer.
 
-## How do they work?
-
-In MLX, the behaviour of the image functions work almost similarly to minilibx.
+A change in the buffer results in a change for all currently displayed instances.
 
 An image on its own is very simple:
+
 ```c
 /**
  * An image with an individual buffer that can be rendered.
@@ -36,11 +35,7 @@ typedef struct s_mlx_image
 It holds the `width`, `height` and `pixels`. However images can have instances, that is, copies of itself that share the same pixel buffer.
 This makes it easy to make for instance, a row of trees. They all hold the same pixel information, just different locations. Additionally the entire image can be toggled for rendering via the `enabled` boolean.
 
-`instances` is simply an array of each individual instance, they hold the `x`, `y` and `z` positions of the instance,`count` tells us the element count of this array.
-
-
-All that is needed is to call the `mlx_image_to_window` function to create a new copy/instance. However its also possible to move the location
-of individual images quite easily:
+All that is needed is to call the `mlx_image_to_window` function to create a new copy/instance. However its also possible to move the location of individual images quite easily:
 
 ```c
 // Modify the x & y position of an already existing instance.
@@ -48,13 +43,10 @@ img->instances[0].x += 5;
 img->instances[0].y += 5;
 ```
 
-### Extra
+A noticeable feature of MLX42 is that it partly takes care of the rendering for you, that is, after you created your image you just display it and after that feel free to modify it without having re-put it onto the window. In short MLX takes care of updating your images at all times.
 
-All that is needed is to simply change the values and MLX will handle the rest of updating the position.
 Internally this is via a render queue, anytime the `mlx_image_to_window` function is used, a new entry is added into a linked list.
 Every frame MLX will iterate over this linked list and execute a drawcall to draw that image onto the window.
-
-An improvement to this rendering could be to add batched rendering.
 
 ## Functions
 

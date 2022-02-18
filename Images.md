@@ -1,6 +1,6 @@
 # Images, how do they work?
 
-Images are pretty much a pixel buffers that keep track of how many copies/instances it has on the window, each instance is simply an X Y Z coordinate resulting in a plane that then displays the contents of the pixel buffer.
+Images are pretty much pixel buffers that keep track of how many copies/instances it has on the window, each instance is simply an X Y Z coordinate resulting in a plane that then displays the contents of the pixel buffer.
 
 A change in the buffer results in a change for all currently displayed instances.
 

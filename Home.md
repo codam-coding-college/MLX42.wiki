@@ -44,7 +44,7 @@ Q: **_"Ok, so, can I use it ?"_**
 
 A: Officially, _no_. However, ask your head of studies first before about using it, see what they think. Some students might be evangelical enthusiasts about what is stated in the subject and are technically in every right to fail you as long as this library is not endorsed, if you were to ask me (W2) then yes why not?
 
-Q: **_"Can I just drag and drop my old project and just not do anything?"_**
+Q: **_"Can I just drag and drop it into my old project and just not do anything?"_**
 
 A: Well, um uh, no ?? That's not how libraries work. Sure they target and do sort of the same thing but the functions each library provides are too different, even a little bit the in terms of behavior. And no there is no easy way to convert from the "old" to the "new" it will be somewhat tedious work.
 

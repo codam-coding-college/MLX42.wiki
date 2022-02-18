@@ -48,7 +48,11 @@ A: Well, um uh, no ?? That's not how libraries work. Sure they target and do sor
 
 Q: _"We should be able to deal with the fact that MiniLibX is not perfect, it is by design and makes us better programmers."_
 
-A: Wtf?
+A: Struggle does bring out the best in most people but it is also not ideal. Its really expected, I think so at least, that libraries that are public and usable should be stable and well documented. Nobody uses a library because it is annoying to work with it and think to themselves they have learned something after they are done struggling.
+
+Q: _"Why not use some other library? Why this one and not any other library."_
+
+A: It is your choice what to use! I wrote this in my free time in an attempt to introduce some good change and to improve the learning experience @ 42. If you don't like my library at least let me know what it is so I can improve on it.
 
 Q: _"Do you hate MiniLibX? Is this some personal vendetta, do you work for the CIA ?"_
 

@@ -11,7 +11,7 @@ Most of my 42 peers simply stated that "it is what it is" once I discovered this
 
 In my eyes, the 42 Network deserves high quality tools to teach people properly.
 
-# What does it improve? Why should you use it ?
+# What does it improve? What makes it "better"
 
 A list of improvements include:
 * It is norme

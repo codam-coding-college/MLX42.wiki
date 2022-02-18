@@ -35,7 +35,7 @@ typedef struct s_mlx_image
 It holds the `width`, `height` and `pixels`. However images can have instances, that is, copies of itself that share the same pixel buffer.
 This makes it easy to make for instance, a row of trees. They all hold the same pixel information, just different locations. Additionally the entire image can be toggled for rendering via the `enabled` boolean.
 
-All that is needed is to call the `mlx_image_to_window` function to create a new copy/instance. However its also possible to move the location of individual images quite easily:
+All that is needed is to call the `mlx_image_to_window` function to create a new copy/instance. However its also possible to move the location of individual image instances quite easily:
 
 ```c
 // Modify the x & y position of an already existing instance.

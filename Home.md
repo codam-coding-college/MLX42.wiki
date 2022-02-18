@@ -9,9 +9,7 @@ Most of my 42 peers simply stated that "it is what it is" once I discovered this
 
 In my eyes, the 42 Network deserves high quality tools to teach people properly.
 
-# What does it improve?
-
-MLX42 aims to broaden documentation with this wiki section serving as the focal point for many new comers, students or even people wanting to learn OpenGL.
+# What does it improve? Why should you use it ?
 
 A list of improvements include:
 * It is norme
@@ -34,6 +32,34 @@ A list of improvements include:
     * Ability to focus the window.
     * Ability to resize the window.
 
-# Will it replace MiniLibX ?
+# F.A.Q
 
-That is the goal! In regards to the 42 Network, I will try to see if this is possible, in a perfect world it would just happen. However the main concern I have witnessed is "Can I just compile my existing project with this?" to which the answer is a _No_. There are too many function prototype differences to make a proper "drag & drop" replacement, it is however not too much work to convert an existing project, depending on how it was made.
+Q: _"ItS NoT In ThE SuBjeCt!"_
+
+A: So what ? Subjects can change and so if something is not working correctly it should be replaced. Sure you can argue this point but you can also be the reason that it CAN be in the subject instead. Have an open mind :)
+
+Q: _"Ok, so, can I use it ?"_
+
+A: Officially, _no_. However, ask your head of studies first before about using it, see what they think. Some students might be evangelical enthusiasts about what is stated in the subject and are technically in every right to fail you as long as this library is not endorsed, if you were to ask me (W2) then yes why not?
+
+Q: _"Can I just drag and drop my old project and just not do anything?"_
+
+A: Well, um uh, no ?? That's not how libraries work. Sure they target and do sort of the same thing but the functions each library provides are too different, even a little bit the in terms of behavior. And no there is no easy way to convert from the "old" to the "new" it will be somewhat tedious work.
+
+Q: _"We should be able to deal with the fact that MiniLibX is not perfect, it is by design and makes us better programmers."_
+
+A: Wtf?
+
+Q: _"Do you hate MiniLibX? Is this some personal vendetta, do you work for the CIA ?"_
+
+A: No, I just want 42 to improve, that's it.
+
+That is the goal! In regards to the 42 Network, I will try to see if this is possible, in a perfect world it would just happen. However the main concern I have witnessed is "Can I just compile my existing project with this?" to which the answer is a _No_. 
+
+There are too many function prototype differences to make a proper "drag & drop" replacement. 
+## It 
+
+That is the goal! In regards to the 42 Network, I will try to see if this is possible, in a perfect world it would just happen. However the main concern I have witnessed is "Can I just compile my existing project with this?" to which the answer is a _No_. 
+
+There are too many function prototype differences to make a proper "drag & drop" replacement. 
+## It 

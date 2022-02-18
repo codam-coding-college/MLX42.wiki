@@ -8,21 +8,36 @@ In MLX, the behaviour of the image functions work almost similarly to minilibx.
 
 An image on its own is very simple:
 ```c
+/**
+ * An image with an individual buffer that can be rendered.
+ * Any value can be modified except the width/height and context.
+ * 
+ * @param width The width of the image.
+ * @param height The height of the image.
+ * @param pixels The literal pixel data.
+ * @param instances An instance carries the X, Y, Z location data.
+ * @param count The element count of the instances array.
+ * @param enabled If true the image is drawn onto the screen, else its not.
+ * @param context Abstracted OpenGL data.
+ */
 typedef struct s_mlx_image
 {
-    const uint16_t    width;
-    const uint16_t    height;
-    uint8_t	      *pixels;
-    t_mlx_instance    *instances;
-    uint16_t	      count;
-    void	      *context;
-}   t_mlx_image;
+	const uint32_t	width;
+	const uint32_t	height;
+	uint8_t		*pixels;
+	t_mlx_instance	*instances;
+	int32_t		count;
+	bool		enabled;
+	void		*context;
+}	t_mlx_image;
+
 ```
 
 It holds the `width`, `height` and `pixels`. However images can have instances, that is, copies of itself that share the same pixel buffer.
-This makes it easy to make for instance, a row of trees. They all hold the same pixel information, just different locations.
+This makes it easy to make for instance, a row of trees. They all hold the same pixel information, just different locations. Additionally the entire image can be toggled for rendering via the `enabled` boolean.
 
 `instances` is simply an array of each individual instance, they hold the `x`, `y` and `z` positions of the instance,`count` tells us the element count of this array.
+
 
 All that is needed is to call the `mlx_image_to_window` function to create a new copy/instance. However its also possible to move the location
 of individual images quite easily:

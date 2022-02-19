@@ -1,6 +1,6 @@
 # Textures
 
-Textures on their own simply hold a buffer of pixel data and that buffers width, height and Bytes per pixel. Textures on their own just hold data and aren't directly displayed to the end user, instead they can be drawn via a function `mlx_texture_to_image`
+Textures on their own simply hold a buffer of pixel data and that buffers width, height and Bytes per pixel. Textures on their own aren't directly displayed to the end user, instead they can be drawn via a function `mlx_texture_to_image` that turns them into an image which can be displayed.
 
 ## Textures vs Images
 

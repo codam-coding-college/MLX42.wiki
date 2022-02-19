@@ -26,9 +26,54 @@ typedef void (*	t_mlx_scrollfunc)(double xdelta, double ydelta, void *param);
 void mlx_scroll_hook(t_mlx *mlx, t_mlx_scrollfunc func, void *param);
 ```
 
-## Key hook
+## Close Hook
 
-_If you get any compiler warnings from the keyhook function you can safely ignore those, this is caused by norme..._
+```c
+
+/**
+ * Callback function used to handle window closing which is called when the user attempts 
+ * to close the window, for example by clicking the close widget in the title bar.
+ * 
+ * @param[in] param Additional parameter to pass onto the function.
+ */
+typedef void (*t_mlx_closefunc)(void *param);
+
+/**
+ * This function sets the close callback, which is called in attempt to close 
+ * the window device such as a close window widget used in the window bar.
+ * 
+ * @param[in] mlx The MLX instance handle.
+ * @param[in] func The close callback function.
+ * @param[in] param An additional optional parameter.
+ */
+void mlx_close_hook(t_mlx *mlx, t_mlx_closefunc func, void *param);
+```
+
+## Resize Hook
+
+```c
+
+/**
+ * Callback function used to handle window resizing.
+ * 
+ * @param[in] width The new width of the window.
+ * @param[in] height The new height of the window. 
+ * @param[in] param Additional parameter to pass onto the function.
+ */
+typedef void (*t_mlx_resizefunc)(int32_t width, int32_t height, void *param);
+
+/**
+ * This function sets the resize callback, which is called when the window is
+ * resized
+ * 
+ * @param[in] mlx The MLX instance handle.
+ * @param[in] func The resize callback function.
+ * @param[in] param An additional optional parameter.
+ */
+void mlx_resize_hook(t_mlx *mlx, t_mlx_resizefunc func, void *param);
+```
+
+## Key hook
 
 Keep in mind that if you want fast detection of key presses it is recommended to use a generic hook in combination with `mlx_is_key_down`
 this will give you a much faster response and execution of whatever it is you want to do if a key is down compared to a key hook. This is due to the glfw library used.
@@ -44,7 +89,7 @@ Use a key hook if you want single key press detection or slightly slower executi
  * @param[in] action The action is either MLX_PRESS, MLX_REPEAT or MLX_RELEASE. 
  * @param[in] param Additional parameter to pass onto the function.
  */
-typedef void (*	t_mlx_keyfunc)(t_keys key, t_action action, void *param);
+typedef void (*t_mlx_keyfunc)(t_mlx_key_cbdata keydata, void *param);
 
 /**
  * This function sets the key callback, which is called when a key is pressed
@@ -63,12 +108,13 @@ Generic hooks execute each frame and are useful for stuff that needs to be updat
 
 ```c
 /**
- * Adds a function hook to the main loop. Aka, executes a function per frame.
+ * Generic loop hook for any custom hooks to add to the main loop. 
+ * Executes a function per frame, so be careful.
  * 
  * @param[in] mlx The MLX instance handle.
  * @param[in] f The function.
  * @param[in] param The parameter to pass onto the function.
- * @returns Wether the hook was added successfully. 
+ * @returns Wether the hook was added successfuly. 
  */
-bool mlx_loop_hook(t_mlx *mlx, void (*f)(void *), void *param);
+bool		mlx_loop_hook(t_mlx *mlx, void (*f)(void *), void *param);
 ```

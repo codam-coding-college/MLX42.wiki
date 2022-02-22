@@ -85,11 +85,10 @@ Use a key hook if you want single key press detection or slightly slower executi
 /**
  * Callback function used to handle key presses.
  * 
- * @param[in] key The key/keycode that was pressed.
- * @param[in] action The action is either MLX_PRESS, MLX_REPEAT or MLX_RELEASE. 
+ * @param[in] keydata The callback data, contains info on key, actinon, ...
  * @param[in] param Additional parameter to pass onto the function.
  */
-typedef void (*t_mlx_keyfunc)(t_mlx_key_cbdata keydata, void *param);
+typedef void (*			t_mlx_keyfunc)(t_mlx_key_cbdata keydata, void *param);
 
 /**
  * This function sets the key callback, which is called when a key is pressed

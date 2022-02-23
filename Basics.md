@@ -110,6 +110,8 @@ int32_t	main(void)
 
 ## Makefile Example
 
+If you're curious as to how to configure a makefile with MLX42 here is a Makefile example from a project. Use this as a guide on how to compile MLX42 and use it in your application.
+
 ```make
 # **************************************************************************** #
 #                                                                              #

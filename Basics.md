@@ -146,6 +146,8 @@ CYAN	= \033[36;1m
 WHITE	= \033[37;1m
 RESET	= \033[0m
 
+# //= Recipes =//
+
 all: libft libmlx $(NAME)
 
 libft:
@@ -171,8 +173,6 @@ fclean: clean
 	@$(MAKE) -C $(LIBMLX) fclean
 
 re: clean all
-
-# //= Recipes =//
 
 .PHONY: all, clean, fclean, re, libmlx, libft
 ```

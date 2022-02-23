@@ -134,12 +134,12 @@ LIBFT	= ./lib/libft
 
 HEADERS	= -I ./include -I $(LIBMLX)/include -I $(LIBFT)
 LIBS	= -lglfw -L /Users/$(USER)/.brew/opt/glfw/lib/ $(LIBMLX)/libmlx42.a $(LIBFT)/libft.a
-SRCS	=	$(shell find ./src -iname "*.c")
-OBJS	=	${SRCS:.c=.o}
+SRCS	= $(shell find ./src -iname "*.c")
+OBJS	= ${SRCS:.c=.o}
 
 BOLD	= \033[1m
 BLACK	= \033[30;1m
-RED		= \033[31;1m
+RED	= \033[31;1m
 GREEN	= \033[32;1m
 YELLOW	= \033[33;1m
 BLUE	= \033[34;1m

@@ -14,3 +14,10 @@ Images:
 * Can be created FROM a texture!
 * Carries instance data, that is, copies of itself.
 * Also holds pixel data but is shared among its instances, not loaded from disk!
+
+## How to delete textures
+
+```
+png -> t_mlx_texture : Use mlx_delete_texture
+xpm -> t_xpm (t_mlx_texture wrapper) : Use mlx_delete_xpm42
+```

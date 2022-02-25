@@ -83,6 +83,26 @@ Use a key hook if you want single key press detection or slightly slower executi
 ```c
 
 /**
+ * Key function callback data.
+ * Data related the mlx_key_hook function
+ * 
+ * @param key The key that was pressed.
+ * @param action The action that was done with the key.
+ * @param os_key The os_key is unique for every key, and will have a 
+ * different value/keycode depending on the platform. 
+ * They may be consistent on different platforms.
+ * @param modifier The modifier key that was pressed, 0 if none.
+ */
+typedef struct s_mlx_key_cbdata
+{
+	t_keys		key;
+	t_action	action;
+	int16_t		os_key;
+	t_modifier	modifier;
+}	t_mlx_key_cbdata;
+
+
+/**
  * Callback function used to handle key presses.
  * 
  * @param[in] keydata The callback data, contains info on key, action, ...

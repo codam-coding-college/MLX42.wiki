@@ -52,17 +52,17 @@ Every frame MLX will iterate over this linked list and execute a drawcall to dra
 
 ```c
 // Creates a whole new image.
-t_mlx_image	*mlx_new_image(t_mlx *mlx, uint16_t width, uint16_t height)
+t_mlx_image* mlx_new_image(t_mlx *mlx, uint16_t width, uint16_t height)
 ```
 
 ```c
 // Creates a new instance/copy of an already existing image.
-void	mlx_image_to_window(t_mlx_image *img, int32_t x, int32_t y, int32_t z)
+void mlx_image_to_window(t_mlx_image *img, int32_t x, int32_t y, int32_t z)
 ```
 
 ```c
 // Deletes an image and removes it from the render queue.
-void	mlx_delete_image(t_mlx *mlx, t_mlx_image *image)
+void mlx_delete_image(t_mlx *mlx, t_mlx_image *image)
 ```
 
 MLX42 works similarly to minilibx in regards to how images are drawn onto the window.

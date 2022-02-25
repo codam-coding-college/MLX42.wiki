@@ -85,7 +85,7 @@ Use a key hook if you want single key press detection or slightly slower executi
 /**
  * Callback function used to handle key presses.
  * 
- * @param[in] keydata The callback data, contains info on key, actinon, ...
+ * @param[in] keydata The callback data, contains info on key, action, ...
  * @param[in] param Additional parameter to pass onto the function.
  */
 typedef void (*t_mlx_keyfunc)(t_mlx_key_cbdata keydata, void *param);

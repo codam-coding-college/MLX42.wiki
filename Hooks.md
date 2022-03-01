@@ -137,5 +137,5 @@ Generic hooks execute each frame and are useful for stuff that needs to be updat
  * @param[in] param The parameter to pass onto the function.
  * @returns Wether the hook was added successfuly. 
  */
-bool		mlx_loop_hook(t_mlx *mlx, void (*f)(void *), void *param);
+bool mlx_loop_hook(t_mlx *mlx, void (*f)(void *), void *param);
 ```

@@ -3,6 +3,8 @@
 Hooks allow you to add your own functions to the main loop execution of the program, aka these functions get executed every frame.
 They also serve to intercept certain key presses such as scrolling or pressing enter.
 
+Only one hook can be set! You cannot attach/have multiple hooks for the same thing such as key presses.
+
 ## Scroll hook
 ```c
 

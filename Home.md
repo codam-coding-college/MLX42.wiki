@@ -14,7 +14,6 @@ In my eyes, the 42 Network deserves high quality tools to teach people properly.
 # What does it improve? What makes it "better"
 
 A list of improvements include:
-* It is norme
 * It is easy and straight-forward to install & compile.
 * It is cross-platform (Linux, Windows & MacOS)
 * Error handling, no more straight up segfaults.

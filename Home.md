@@ -63,3 +63,63 @@ Q: **_"Do you hate MiniLibX? Is this some personal vendetta, do you work for the
 
 A: No, I just want to improve 42, that's it.
 
+# Repo code style
+
+Since the removal of the norme this repo follows a coding style that should be respected to keep it readable and easily maintainable.
+
+## Try to create evenly spaced section of code, it should read like paragraphs
+### Bad example
+The example below is dense, ugly, unreadable and has no clear sections as to what is what, ew!
+
+```c
+glActiveTexture(GL_TEXTURE0);
+glGenVertexArrays(1, &(context->vao));
+glGenVertexArrays(1, &(context->vao));
+glGenBuffers(1, &(context->vbo));
+glBindVertexArray(context->vao);
+glBindBuffer(GL_ARRAY_BUFFER, context->vbo);
+glVertexAttribPointer(0, 3, GL_FLOAT, GL_FALSE, sizeof(t_vert), NULL);
+glEnableVertexAttribArray(0);
+glVertexAttribPointer(1, 2, GL_FLOAT, GL_FALSE, sizeof(t_vert), (void *)(sizeof(float) * 3));
+glEnableVertexAttribArray(1);
+glEnable(GL_DEPTH_TEST);
+glEnable(GL_BLEND);
+glBlendFunc(GL_SRC_ALPHA, GL_ONE_MINUS_SRC_ALPHA);
+glUniform1i(glGetUniformLocation(context->shaderprogram, "OutTexture"), 0);
+glfwSetWindowSizeCallback(mlx->window, &mlx_on_resize);
+mlx_on_resize(mlx->window, mlx->width, mlx->height);
+```
+
+### Good Example
+In comparison we can see certain things happen in their own 'paragraphs' so to say.
+First we create the buffer, set the layout, ...
+
+Some lines can have comments that can be useful and provide a quick basic idea what is
+happening, of course, not every line needs to have obvious comments. They should
+rather be there to explain why we do something specific.
+
+```c
+glActiveTexture(GL_TEXTURE0);
+glGenVertexArrays(1, &(mlxctx->vao));
+glGenVertexArrays(1, &(mlxctx->vao));
+glGenBuffers(1, &(mlxctx->vbo));
+glBindVertexArray(mlxctx->vao);
+glBindBuffer(GL_ARRAY_BUFFER, mlxctx->vbo);
+
+// Vertex XYZ coordinates
+glVertexAttribPointer(0, 3, GL_FLOAT, GL_FALSE, sizeof(vertex_t), NULL);
+glEnableVertexAttribArray(0);
+
+// UV Coordinates
+glVertexAttribPointer(1, 2, GL_FLOAT, GL_FALSE, sizeof(vertex_t), (void *)(sizeof(float) * 3));
+glEnableVertexAttribArray(1);
+
+glEnable(GL_BLEND);
+glEnable(GL_DEPTH_TEST);
+glBlendFunc(GL_SRC_ALPHA, GL_ONE_MINUS_SRC_ALPHA);
+glUniform1i(glGetUniformLocation(mlxctx->shaderprogram, "OutTexture"), 0);
+
+// NOTE: Call manually once to calculate View Projection Matrix
+glfwSetWindowSizeCallback(mlx->window, &mlx_on_resize);
+mlx_on_resize(mlx->window, mlx->width, mlx->height);
+```

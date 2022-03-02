@@ -12,14 +12,14 @@ To make a window there are two components, initilization and the loop.
 Initilization leads to the creation of the mlx handle which contains relevant information regarding the graphics interface.
 
 ```c
-typedef struct s_mlx
+typedef struct mlx
 {
-    void	*window;    // Window pointer, only really relevant to MLX itself.
-    void	*context;   // Abstracted data only relevant to MLX & OpenGL.
+    void*	window;     // Window pointer, only really relevant to MLX itself.
+    void*	context;    // Abstracted data only relevant to MLX & OpenGL.
     int32_t	width;      // The current width of the window, gets updated on resize.
     int32_t	height;     // The current height of the window, gets updated on resize.
     double	delta_time; // The time it took to draw the last frame, useful to interpolations.
-}   t_mlx;
+}   mlx_t;
 ```
 
 ### Inner workings
@@ -39,7 +39,7 @@ The reason the window pointer exists outside of the context object is mainly for
 
 int32_t	main(void)
 {
-	t_mlx	*mlx;
+	mlx_t	*mlx;
 
 	mlx = mlx_init(WIDTH, HEIGHT, "MLX42", true);
 	if (!mlx)
@@ -61,11 +61,11 @@ To learn more about images go to the [image](https://github.com/W2Codam/MLX42/wi
 #define WIDTH 256
 #define HEIGHT 256
 
-static t_mlx_image *g_img;
+static mlx_image_t *g_img;
 
 int32_t	main(void)
 {
-	t_mlx	*mlx;
+	mlx_t	*mlx;
 
 	mlx = mlx_init(WIDTH, HEIGHT, "MLX42", true);
 	if (!mlx)
@@ -89,18 +89,18 @@ int32_t	main(void)
 #define WIDTH 256
 #define HEIGHT 256
 
-static t_mlx_image *g_img;
+static mlx_image_t *g_img;
 
 int32_t	main(void)
 {
-	t_mlx	*mlx;
+	mlx_t	*mlx;
 
 	mlx = mlx_init(WIDTH, HEIGHT, "MLX42", true);
 	if (!mlx)
 		exit(EXIT_FAILURE);
         g_img = mlx_new_image(mlx, 128, 128)     // Creates a new image.
         mlx_image_to_window(mlx, g_img, 0, 0);   // Adds an image to the render queue.
-        mlx_putpixel(g_img, 64, 64, 0xFFFFFFFF); // Single white pixel in the middle.
+        mlx_put_pixel(g_img, 64, 64, 0xFFFFFFFF); // Single white pixel in the middle.
 	mlx_loop(mlx);
 	mlx_delete_image(mlx, g_img); // Once the application request an exit, cleanup.
 	mlx_terminate(mlx);

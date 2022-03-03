@@ -70,7 +70,7 @@ Since the removal of the norme this repo follows a coding style that should be r
 ## General code style
 
 - Each file must have a code header.
-- Each file can have any amount of functions.
+- If a file has mulitple functions of which some are in the internal header and others in the public header. They must be divided with a comment stating what is 'public' or 'private' with the private ones being at the top and public at the bottom. This is to clearly distinct what is where.
 
 ### General writing
 
@@ -134,12 +134,14 @@ mlx_on_resize(mlx->window, mlx->width, mlx->height);
 ## Functions
 
 - The functions must have something to do in regards to the file name, e.g: xpm.c has functions regarding xpm's.
-- Functions are written in snake_case.
+- Each file can have any amount of functions, try to keep it reasonable! Try to keep it under 6 for instance.
+- Function names must be written in snake_case.
 - Functions have no line limit, however they shouldn't try to fullfill a specific task entirely in one go if it means a lot of code, try to split up the responsiblities.
 - Functions must start with the prefix `mlx_`.
 - Additionlly they should be named in a way that efficiently describes what their main task is and shouldn't be `mlx_super_long_names_that_take_up_a_lot_of_space`.
 - Returns must have brackets e.g: `return (var);`
 - Returns may use the comma operator. E.g: Free and error in one line.
+- Functions that get used multiple times should have a Doxygen comment on them, one time functions may or may not have them if it helps explain the function itself.
 
 ## Variables
 

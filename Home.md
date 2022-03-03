@@ -69,8 +69,12 @@ Since the removal of the norme this repo follows a coding style that should be r
 
 ## General code style
 
-- Each file must have a code header.
+- Each file must have a 42 code header.
 - If a file has mulitple functions of which some are in the internal header and others in the public header. They must be divided with a comment stating what is 'public' or 'private' with the private ones being at the top and public at the bottom. This is to clearly distinct what is where.
+- For value types use the types defined in `stdint.h`.
+- The pointer symbol must be ATTACHED to the TYPE! `void* ptr` instead of `void *ptr`
+- Typedefs, except for function ptrs, must end with `_t`.
+- Bracket on a newline!!! This is not java...
 
 ### General writing
 
@@ -142,9 +146,25 @@ mlx_on_resize(mlx->window, mlx->width, mlx->height);
 - Returns must have brackets e.g: `return (var);`
 - Returns may use the comma operator. E.g: Free and error in one line.
 - Functions that get used multiple times should have a Doxygen comment on them, one time functions may or may not have them if it helps explain the function itself.
+- All public functions, that is the end-user can access them MUST have doxygen documentation!
 
 ## Variables
 
 - Variables should try to be declared at the very beginning
 - Single line definitions are allowed as well as multiple declarations in one line.
 - Try to keep the variable count to a minimum, don't create redundant variables if the answer can be simplified.
+- Variables in functions should not be indented with tabs, just spaces `const int32_t i = 0;`
+
+## Structs
+
+- Struct names should be prefixed with `mlx_` to avoid type collisions with what the user might have.
+- Variables in a struct must be indented with tabs:
+```c
+typedef struct mlx_texture
+{
+    uint32_t	width;
+    uint32_t	height;
+    uint8_t*	pixels;
+    uint8_t	bytes_per_pixel;
+}   mlx_texture_t;
+```

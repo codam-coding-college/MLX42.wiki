@@ -67,8 +67,15 @@ A: No, I just want to improve 42, that's it.
 
 Since the removal of the norme this repo follows a coding style that should be respected to keep it readable and easily maintainable.
 
-## Try to create evenly spaced section of code, it should read like paragraphs
-### Bad example
+## General code style
+
+- Each file must have a code header.
+- Each file can have any amount of functions.
+
+### General writing
+
+#### Bad example
+When writing code in a function try to create evenly spaced sections of code, it should read like paragraphs.
 The example below is dense, ugly, unreadable and has no clear sections as to what is what, ew!
 
 ```c
@@ -90,13 +97,13 @@ glfwSetWindowSizeCallback(mlx->window, &mlx_on_resize);
 mlx_on_resize(mlx->window, mlx->width, mlx->height);
 ```
 
-### Good Example
+#### Good Example
 In comparison we can see certain things happen in their own 'paragraphs' so to say.
 First we create the buffer, set the layout, ...
 
 Some lines can have comments that can be useful and provide a quick basic idea what is
 happening, of course, not every line needs to have obvious comments. They should
-rather be there to explain why we do something specific.
+rather be there to explain why or what we do in specific cases.
 
 ```c
 glActiveTexture(GL_TEXTURE0);
@@ -123,3 +130,19 @@ glUniform1i(glGetUniformLocation(mlxctx->shaderprogram, "OutTexture"), 0);
 glfwSetWindowSizeCallback(mlx->window, &mlx_on_resize);
 mlx_on_resize(mlx->window, mlx->width, mlx->height);
 ```
+
+## Functions
+
+- The functions must have something to do in regards to the file name, e.g: xpm.c has functions regarding xpm's.
+- Functions are written in snake_case.
+- Functions have no line limit, however they shouldn't try to fullfill a specific task entirely in one go if it means a lot of code, try to split up the responsiblities.
+- Functions must start with the prefix `mlx_`.
+- Additionlly they should be named in a way that efficiently describes what their main task is and shouldn't be `mlx_super_long_names_that_take_up_a_lot_of_space`.
+- Returns must have brackets e.g: `return (var);`
+- Returns may use the comma operator. E.g: Free and error in one line.
+
+## Variables
+
+- Variables should try to be declared at the very beginning
+- Single line definitions are allowed as well as multiple declarations in one line.
+- Try to keep the variable count to a minimum, don't create redundant variables if the answer can be simplified.

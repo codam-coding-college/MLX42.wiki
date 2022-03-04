@@ -19,16 +19,16 @@ An image on its own is very simple:
  * @param enabled If true the image is drawn onto the screen, else its not.
  * @param context Abstracted OpenGL data.
  */
-typedef struct s_mlx_image
+typedef struct mlx_image
 {
 	const uint32_t	width;
 	const uint32_t	height;
-	uint8_t		*pixels;
-	t_mlx_instance	*instances;
+	uint8_t*        pixels;
+	t_mlx_instance* instances;
 	int32_t		count;
 	bool		enabled;
-	void		*context;
-}	t_mlx_image;
+	void*           context;
+}	mlx_image_t;
 
 ```
 
@@ -82,9 +82,9 @@ Example will create a new image and randomize its pixels every frame.
 
 static t_mlx_image	*g_img;
 
-void	hook(void *param)
+void	hook(void* param)
 {
-	t_mlx	*mlx;
+	mlx_t* mlx;
 
 	mlx = param;
 	if (mlx_is_key_down(param, MLX_KEY_ESCAPE))
@@ -98,7 +98,7 @@ void	hook(void *param)
 
 int32_t	main(void)
 {
-	t_mlx	*mlx;
+	t_mlx*    mlx;
 
 	mlx = mlx_init(WIDTH, HEIGHT, "MLX42", true);
 	if (!mlx)

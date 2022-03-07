@@ -24,7 +24,7 @@ typedef struct mlx_image
 	const uint32_t	width;
 	const uint32_t	height;
 	uint8_t*        pixels;
-	t_mlx_instance* instances;
+	mlx_instance_t* instances;
 	int32_t		count;
 	bool		enabled;
 	void*           context;
@@ -52,17 +52,17 @@ Every frame MLX will iterate over this linked list and execute a drawcall to dra
 
 ```c
 // Creates a whole new image.
-t_mlx_image* mlx_new_image(t_mlx *mlx, uint16_t width, uint16_t height)
+mlx_image_t* mlx_new_image(mlx_t* mlx, uint16_t width, uint16_t height)
 ```
 
 ```c
 // Creates a new instance/copy of an already existing image.
-void mlx_image_to_window(t_mlx_image *img, int32_t x, int32_t y, int32_t z)
+void mlx_image_to_window(mlx_image_t* img, int32_t x, int32_t y, int32_t z)
 ```
 
 ```c
 // Deletes an image and removes it from the render queue.
-void mlx_delete_image(t_mlx *mlx, t_mlx_image *image)
+void mlx_delete_image(mlx* mlx, mlx_image_t* image)
 ```
 
 MLX42 works similarly to minilibx in regards to how images are drawn onto the window.

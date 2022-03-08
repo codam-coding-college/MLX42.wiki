@@ -15,7 +15,7 @@ Only one hook can be set at a time! You cannot attach/have multiple hooks for th
  * @param[in] y The mouse y delta.
  * @param[in] param Additional parameter to pass onto the function.
  */
-typedef void (*	t_mlx_scrollfunc)(double xdelta, double ydelta, void *param);
+typedef void (*mlx_scrollfunc)(double xdelta, double ydelta, void* param);
 
 /**
  * This function sets the scroll callback, which is called when a scrolling 
@@ -25,7 +25,7 @@ typedef void (*	t_mlx_scrollfunc)(double xdelta, double ydelta, void *param);
  * @param[in] func The scroll wheel callback function.
  * @param[in] param An additional optional parameter.
  */
-void mlx_scroll_hook(t_mlx *mlx, t_mlx_scrollfunc func, void *param);
+void mlx_scroll_hook(mlx_t* mlx, mlx_scrollfunc func, void* param);
 ```
 
 ## Close Hook
@@ -38,7 +38,7 @@ void mlx_scroll_hook(t_mlx *mlx, t_mlx_scrollfunc func, void *param);
  * 
  * @param[in] param Additional parameter to pass onto the function.
  */
-typedef void (*t_mlx_closefunc)(void *param);
+typedef void (*mlx_closefunc)(void* param);
 
 /**
  * This function sets the close callback, which is called in attempt to close 
@@ -48,7 +48,7 @@ typedef void (*t_mlx_closefunc)(void *param);
  * @param[in] func The close callback function.
  * @param[in] param An additional optional parameter.
  */
-void mlx_close_hook(t_mlx *mlx, t_mlx_closefunc func, void *param);
+void mlx_close_hook(mlx_t* mlx, mlx_closefunc func, void* param);
 ```
 
 ## Resize Hook
@@ -62,7 +62,7 @@ void mlx_close_hook(t_mlx *mlx, t_mlx_closefunc func, void *param);
  * @param[in] height The new height of the window. 
  * @param[in] param Additional parameter to pass onto the function.
  */
-typedef void (*t_mlx_resizefunc)(int32_t width, int32_t height, void *param);
+typedef void (*mlx_resizefunc)(int32_t width, int32_t height, void* param);
 
 /**
  * This function sets the resize callback, which is called when the window is
@@ -72,7 +72,7 @@ typedef void (*t_mlx_resizefunc)(int32_t width, int32_t height, void *param);
  * @param[in] func The resize callback function.
  * @param[in] param An additional optional parameter.
  */
-void mlx_resize_hook(t_mlx *mlx, t_mlx_resizefunc func, void *param);
+void mlx_resize_hook(mlx_t* mlx, mlx_resizefunc func, void* param);
 ```
 
 ## Key hook
@@ -95,13 +95,13 @@ Use a key hook if you want single key press detection or slightly slower executi
  * They may be consistent on different platforms.
  * @param modifier The modifier key that was pressed, 0 if none.
  */
-typedef struct s_mlx_key_cbdata
+typedef struct mlx_key_data
 {
-	t_keys		key;
-	t_action	action;
-	int16_t		os_key;
-	t_modifier	modifier;
-}	t_mlx_key_cbdata;
+	keys_t		key;
+	action_t	action;
+	int32_t		os_key;
+	modifier_key_t	modifier;
+}	mlx_key_data_t;
 
 
 /**
@@ -110,7 +110,7 @@ typedef struct s_mlx_key_cbdata
  * @param[in] keydata The callback data, contains info on key, action, ...
  * @param[in] param Additional parameter to pass onto the function.
  */
-typedef void (*t_mlx_keyfunc)(t_mlx_key_cbdata keydata, void *param);
+typedef void (*mlx_keyfunc)(mlx_key_data_t keydata, void* param);
 
 /**
  * This function sets the key callback, which is called when a key is pressed
@@ -120,7 +120,7 @@ typedef void (*t_mlx_keyfunc)(t_mlx_key_cbdata keydata, void *param);
  * @param[in] func The key press callback function.
  * @param[in] param An additional optional parameter.
  */
-void mlx_key_hook(t_mlx *mlx, t_mlx_keyfunc func, void *param);
+void mlx_key_hook(mlx_t* mlx, mlx_keyfunc func, void* param);
 ```
 
 ## Generic Hook
@@ -137,5 +137,5 @@ Generic hooks execute each frame and are useful for stuff that needs to be updat
  * @param[in] param The parameter to pass onto the function.
  * @returns Wether the hook was added successfuly. 
  */
-bool mlx_loop_hook(t_mlx *mlx, void (*f)(void *), void *param);
+bool mlx_loop_hook(mlx_t* mlx, void (*f)(void*), void* param);
 ```

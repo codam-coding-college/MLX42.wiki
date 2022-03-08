@@ -80,7 +80,7 @@ Example will create a new image and randomize its pixels every frame.
 #define WIDTH 256
 #define HEIGHT 256
 
-static t_mlx_image	*g_img;
+static mlx_image_t	*g_img;
 
 void	hook(void* param)
 {
@@ -98,7 +98,7 @@ void	hook(void* param)
 
 int32_t	main(void)
 {
-	t_mlx*    mlx;
+	mlx_t*    mlx;
 
 	mlx = mlx_init(WIDTH, HEIGHT, "MLX42", true);
 	if (!mlx)

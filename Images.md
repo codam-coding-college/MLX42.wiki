@@ -48,6 +48,8 @@ A noticeable feature of MLX42 is that it partly takes care of the rendering for 
 Internally this is via a render queue, anytime the `mlx_image_to_window` function is used, a new entry is added into a linked list.
 Every frame MLX will iterate over this linked list and execute a drawcall to draw that image onto the window.
 
+### Note: As of now if you change the z value to be higher it will break the transparency.
+
 ## Functions
 
 ```c
@@ -104,7 +106,7 @@ int32_t	main(void)
 	if (!mlx)
 		exit(EXIT_FAILURE);
 	g_img = mlx_new_image(mlx, 128, 128);
-	mlx_image_to_window(mlx, g_img, 0, 0);
+	mlx_image_to_window(mlx, g_img, 0, 0, 0);
 	mlx_loop_hook(mlx, &hook, mlx);
 	mlx_loop(mlx);
 	mlx_terminate(mlx);

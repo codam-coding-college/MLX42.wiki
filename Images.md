@@ -59,7 +59,7 @@ mlx_image_t* mlx_new_image(mlx_t* mlx, uint16_t width, uint16_t height)
 
 ```c
 // Creates a new instance/copy of an already existing image.
-void mlx_image_to_window(mlx_image_t* img, int32_t x, int32_t y, int32_t z)
+void mlx_image_to_window(mlx_image_t* img, int32_t x, int32_t y)
 ```
 
 ```c
@@ -106,7 +106,7 @@ int32_t	main(void)
 	if (!mlx)
 		exit(EXIT_FAILURE);
 	g_img = mlx_new_image(mlx, 128, 128);
-	mlx_image_to_window(mlx, g_img, 0, 0, 0);
+	mlx_image_to_window(mlx, g_img, 0, 0);
 	mlx_loop_hook(mlx, &hook, mlx);
 	mlx_loop(mlx);
 	mlx_terminate(mlx);

@@ -47,6 +47,11 @@ img->instances[0].y += 5;
 In regards to transparency, aka the `z` value, use `mlx_set_instance_depth` to set the z/depth value of the image.
 The z value determines the depth of the image, as in, is it in the foreground or background.
 
+If two instances are on the same z layer and are transparent, the transparency breaks and the instances cut off each other.
+To prevent this by default any new instances put onto window will on their own layer to prevent this.
+
+## Internals
+
 A noticeable feature of MLX42 is that it partly takes care of the rendering for you, that is, after you created your image you just display it and after that feel free to modify it without having re-put it onto the window. In short MLX takes care of updating your images at all times.
 
 Internally this is via a render queue, anytime the `mlx_image_to_window` function is used, a new entry is added into a linked list.

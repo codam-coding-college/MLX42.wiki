@@ -168,3 +168,5 @@ typedef struct mlx_texture
     uint8_t	bytes_per_pixel;
 }   mlx_texture_t;
 ```
+
+lol

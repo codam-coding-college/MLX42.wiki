@@ -142,6 +142,8 @@ bool mlx_loop_hook(mlx_t* mlx, void (*f)(void*), void* param);
 
 # Examples
 
+Here are some simple examples on how to implement each one of the hooks in a simple fashion.
+
 ## Key Hook
 
 ```c
@@ -150,6 +152,8 @@ bool mlx_loop_hook(mlx_t* mlx, void (*f)(void*), void* param);
 #include <stdio.h>
 #include <stdio.h>
 #include "MLX42/MLX42.h"
+#define WIDTH 720
+#define HEIGHT 480
 
 void my_keyhook(mlx_key_data_t keydata, void* param)
 {
@@ -174,6 +178,45 @@ int32_t	main(void)
 		return (EXIT_FAILURE);
 
 	mlx_key_hook(mlx, &my_keyhook, NULL);
+	mlx_loop(mlx);
+	mlx_terminate(mlx);
+	return (EXIT_SUCCESS);
+}
+```
+
+## Scroll Example
+
+```c
+#include <stdlib.h>
+#include <stdio.h>
+#include <stdio.h>
+#include "MLX42/MLX42.h"
+#define WIDTH 720
+#define HEIGHT 480
+
+void my_scrollhook(double xdelta, double ydelta, void* param)
+{
+	// Simple up or down detection.
+	if (ydelta > 0)
+		puts("Up!");
+	else if (ydelta < 0)
+		puts("Down!");
+	
+	// Can also detect a mousewheel that go along the X (e.g: MX Master 3)
+	if (xdelta < 0)
+		puts("Sliiiide to the left!");
+	else if (xdelta > 0)
+		puts("Sliiiide to the right!");
+}
+
+int32_t	main(void)
+{
+	mlx_t* mlx;
+
+	if (!(mlx = mlx_init(WIDTH, HEIGHT, "MLX42", true)))
+		return (EXIT_FAILURE);
+
+	mlx_scroll_hook(mlx, &my_scrollhook, NULL);
 	mlx_loop(mlx);
 	mlx_terminate(mlx);
 	return (EXIT_SUCCESS);

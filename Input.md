@@ -35,7 +35,7 @@ For more exact input detection such as checking if the key was pressed with `Alt
 ```c
 void	key_hook(mlx_key_data_t keydata, void* param)
 {
-	if (keydata.key == MLX_KEY_A && keydata.modifier == MLX_CONTROL)
+	if (keydata.key == MLX_KEY_A && keydata.action == MLX_RELEASE && keydata.modifier == MLX_CONTROL)
 		puts("Gotta grab it all!");
 }
 ```

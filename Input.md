@@ -4,7 +4,7 @@ MLX42 provides various ways of detecting input, you can read about all the avail
 
 ## Key Detection
 
-### Key Hook
+### Generic Hook + function
 
 The easiest way of detecting continous key pressing is via a generic hook and then checking if the specific key is down.
 This is the 'traditional' way of detecting if a key is down even in modern game engines. It provides the quickest feedback and if its used to, say move a character, the smoothest result.
@@ -28,6 +28,14 @@ void	hook(void *param)
 }
 ```
 
-### Generic Hook + function
+### Hook Function
 
-Use a simple generic hook and add an if statement to check if a key is down using `mlx_is_key_down`.
+For more exact input detection such as checking if the key was pressed with `Alt` or `ctrl` you should use a the actual Key hook.
+
+```c
+void	key_hook(mlx_key_data_t keydata, void* param)
+{
+	if (keydata.key == MLX_KEY_A && keydata.modifier == MLX_CONTROL)
+		puts("Gotta grab it all!");
+}
+```

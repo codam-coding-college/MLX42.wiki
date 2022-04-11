@@ -2,6 +2,8 @@
 
 Starting off MLX is very straight forward, once you followed the installation instructions on the README.
 
+`NOTE: Compile MLX42 with DEBUG=1 to see assertions and to add debug flags.`
+
 In this section we will go over basic window creation and making an image move, which could serve as a basis for making a
 very simple 2D game!
 

@@ -5,7 +5,9 @@ They also serve to intercept certain key presses such as scrolling or pressing e
 
 Only one hook can be set at a time! You cannot attach/have multiple hooks for the same thing such as key presses.
 
-## Scroll hook
+## Specialized Hooks
+
+### Scroll hook
 ```c
 
 /**
@@ -28,7 +30,7 @@ typedef void (*mlx_scrollfunc)(double xdelta, double ydelta, void* param);
 void mlx_scroll_hook(mlx_t* mlx, mlx_scrollfunc func, void* param);
 ```
 
-## Close Hook
+### Close Hook
 
 ```c
 
@@ -51,7 +53,7 @@ typedef void (*mlx_closefunc)(void* param);
 void mlx_close_hook(mlx_t* mlx, mlx_closefunc func, void* param);
 ```
 
-## Resize Hook
+### Resize Hook
 
 ```c
 
@@ -77,10 +79,7 @@ void mlx_resize_hook(mlx_t* mlx, mlx_resizefunc func, void* param);
 
 ## Key hook
 
-Keep in mind that if you want fast detection of key presses it is recommended to use a generic hook in combination with `mlx_is_key_down`
-this will give you a much faster response and execution of whatever it is you want to do if a key is down compared to a key hook. This is due to the glfw library used.
-
-Use a key hook if you want single key press detection or slightly slower execution when pressing a key using `MLX_REPEAT`, the choice is yours.
+Use a key hook if you want single key press detection or more precision as to how a key is pressed, such as checking for modifier keys or getting the raw os keycode.
 
 ```c
 

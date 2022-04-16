@@ -77,7 +77,7 @@ typedef void (*mlx_resizefunc)(int32_t width, int32_t height, void* param);
 void mlx_resize_hook(mlx_t* mlx, mlx_resizefunc func, void* param);
 ```
 
-## Key hook
+### Key hook
 
 Use a key hook if you want single key press detection or more precision as to how a key is pressed, such as checking for modifier keys or getting the raw os keycode.
 

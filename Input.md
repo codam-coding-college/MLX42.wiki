@@ -31,6 +31,7 @@ void	hook(void *param)
 ### Hook Function
 
 For more exact input detection such as checking if the key was pressed with `Alt` or `ctrl` you should use a the actual Key hook.
+Keep in mind that using a keyhook results in a slower feedback compared to using a generic hook but grants you more control in key detection.
 
 ```c
 void	key_hook(mlx_key_data_t keydata, void* param)

@@ -150,7 +150,6 @@ mlx_on_resize(mlx->window, mlx->width, mlx->height);
 
 ## Variables
 
-- Variables should try to be declared at the very beginning
 - Single line definitions are allowed as well as multiple declarations in one line.
 - Try to keep the variable count to a minimum, don't create redundant variables if the answer can be simplified.
 - Variables in functions should not be indented with tabs, just spaces `const int32_t i = 0;`

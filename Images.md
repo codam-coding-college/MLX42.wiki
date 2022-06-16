@@ -48,7 +48,9 @@ In regards to transparency, aka the `z` value, use `mlx_set_instance_depth` to s
 The z value determines the depth of the image, as in, is it in the foreground or background.
 
 If two instances are on the same z layer and are transparent, the transparency breaks and the instances cut off each other.
-To prevent this by default any new instances put onto window will on their own layer to prevent this.
+To prevent this by default any new instances put onto window will be on their own layer.
+
+Keep in mind that after roughly 10K images that are being put on the window, they start to not appear anymore.
 
 ## Internals
 

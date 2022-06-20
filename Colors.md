@@ -4,7 +4,7 @@ Colors are a fundamental concept in graphics programming, where commonly a model
 ## Composition
 Colors are commonly represented as `4-byte` integers. This 4-byte integer is a grouping of four bytes: red, green, blue and alpha, where alpha means transparency.
 
-To get a white, non-transparent color, we can set all of the channels to the maximum value of their byte, `0xFF`:
+To get a non-transparent white color, we can set all of the channels to the maximum value of their byte, `0xFF`:
 
 Channel | Description   | RGBA representation
 :------:|:-------------:|:-------------------:
@@ -61,7 +61,7 @@ int get_a(int rgba)
 
 ## Example
 
-In this small example we will create a whole new image and set it to one specific color:
+In this small example we will create a white image:
 
 ```c
 #include "MLX42/MLX42.h"

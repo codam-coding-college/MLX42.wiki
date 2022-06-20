@@ -71,18 +71,18 @@ In this small example we will create a white image:
 
 int32_t	main(void)
 {
-    // Init mlx.
+    // Init mlx with a canvas size of 256x256 and the ability to resize.
     mlx_t* mlx = mlx_init(256, 256, "MLX42", true);
     
     if (!mlx) exit(EXIT_FAILURE);
 
-    // Create the image.
+    // Create a 128x128 image.
     mlx_image_t* img = mlx_new_image(mlx, 128, 128);
 
     // Set the channels of each pixel in our image to the maximum value of 255. 
     memset(img->pixels, 255, img->width * img->height * BPP);
 
-    // Draw the image.
+    // Draw the image at coordinate (0, 0)
     mlx_image_to_window(mlx, img, 0, 0);
 
     // Run the main loop and terminate on quit.  

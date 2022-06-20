@@ -1,5 +1,5 @@
 # Colors
-Colors are a fundamental concept in graphics programming. Commonly a color model, such as RGBA, is used for storing and displaying images.
+Colors are a fundamental concept in graphics programming. A common color model is RGBA, which MLX uses for storing and displaying images.
 
 ## Composition
 Colors are commonly represented as `4-byte` integers. This 4-byte integer is a grouping of four individual channels: red, green, blue and alpha, with alpha representing transparency. Additionally, colors are usually hexadecimals to make each channel value identifiable:

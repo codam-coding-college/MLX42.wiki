@@ -15,7 +15,7 @@ Channel | Description   | RGBA representation
 
 ## Encoding & Decoding
 
-In order to set each channel's byte we can use bit-shifting operations to move each bit of each byte backwards, since ints are stored in the from right to left, depending on [Endianness](https://www.section.io/engineering-education/what-is-little-endian-and-big-endian/).
+In order to set each channel's byte we can use bit-shifting operations.
 
 An example of a function that combines our four individual bytes into an integer could be as follows:
 
@@ -51,7 +51,7 @@ int get_b(int rgba)
     return ((rgba >> 8) & 0xFF);
 }
 
-// Get the green channel.
+// Get the alpha channel.
 int get_a(int rgba)
 {
     // Move 0 bytes to the right, mask out the first byte.

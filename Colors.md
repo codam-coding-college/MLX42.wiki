@@ -2,7 +2,9 @@
 Colors are a fundamental concept in graphics programming, where commonly a model, such as RGBA, is used for the displaying of images in computers.
 
 ## Composition
-Colors are commonly represented as `32-Bit` Integers. Where each channel is a `8-Bit` Integer for Red, green, blue and alpha and are laid out as `0xRRGGBBAA`. Therefor we can initialize and represent individual channels as follows:
+Colors are commonly represented as `4-byte` integers. This 4-byte integer is a grouping of four bytes: red, green, blue and alpha, where alpha means transparency.
+
+To get a white, non-transparent color, all of the channels are set to the maximum value of a byte, `0xFF`:
 
 Channel | Description   | RGBA representation
 :------:|:-------------:|:-------------------:

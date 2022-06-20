@@ -49,7 +49,7 @@ int get_b(int rgba)
     return ((rgba >> 8) & 0xFF);
 }
 
-// Get the R Channel
+// Get the green Channel
 int get_a(int rgba)
 {
     // Move 0 bytes to the right, mask out the first byte.

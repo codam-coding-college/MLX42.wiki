@@ -4,7 +4,7 @@ Colors are a fundamental concept in graphics programming, where commonly a model
 ## Composition
 Colors are commonly represented as `4-byte` integers. This 4-byte integer is a grouping of four bytes: red, green, blue and alpha, where alpha means transparency.
 
-To get a white, non-transparent color, all of the channels are set to the maximum value of a byte, `0xFF`:
+To get a white, non-transparent color, we can set all of the channels to the maximum value of their byte, `0xFF`:
 
 Channel | Description   | RGBA representation
 :------:|:-------------:|:-------------------:
@@ -15,19 +15,19 @@ Channel | Description   | RGBA representation
 
 ## Encoding & Decoding
 
-Since each channel consists of a a byte and an integer is made up of 4 bytes we can perfectly fit our RGBA or RGB value inside of it. In order to set each byte we use the bit-shifting operations to move each bit of each byte backwards, since ints are stored in the from right to left, depending on [Endianness](https://www.section.io/engineering-education/what-is-little-endian-and-big-endian/).
+In order to set each channel's byte we can use bit-shifting operations to move each bit of each byte backwards, since ints are stored in the from right to left, depending on [Endianness](https://www.section.io/engineering-education/what-is-little-endian-and-big-endian/).
 
-An example of a function that combines our 4 individual bytes into an integer could be as follows:
+An example of a function that combines our four individual bytes into an integer could be as follows:
 
 ```c
-// 'Encodes' 4 Individual bytes into an int.
-int new_rgba(int r, int g, int b, int a)
+// 'Encodes' four individual bytes into an int.
+int get_rgba(int r, int g, int b, int a)
 {
     return (r << 24 | g << 16 | b << 8 | a);
 }
 ```
 
-We can also do the reverse and retrieve each individual byte again:
+We can also do the reverse to retrieve each individual byte again:
 
 ```c
 // Get the red channel.
@@ -44,14 +44,14 @@ int get_g(int rgba)
     return ((rgba >> 16) & 0xFF);
 }
 
-// Get the blue channel
+// Get the blue channel.
 int get_b(int rgba)
 {
     // Move 1 byte to the right, mask out the first byte.
     return ((rgba >> 8) & 0xFF);
 }
 
-// Get the green Channel
+// Get the green channel.
 int get_a(int rgba)
 {
     // Move 0 bytes to the right, mask out the first byte.
@@ -66,26 +66,26 @@ In this small example we will create a whole new image and set it to one specifi
 ```c
 #include "MLX42/MLX42.h"
 
-// Bytes Per Pixel since each pixel is represented as an integer it will be 4 bytes for 4 Channels.
+// Bytes Per Pixel. Since each pixel is represented as an integer, it will be 4 bytes for 4 channels.
 #define BPP sizeof(int32_t)
 
 int32_t	main(void)
 {
-    // Init mlx
+    // Init mlx.
     mlx_t* mlx = mlx_init(256, 256, "MLX42", true);
     
     if (!mlx) exit(EXIT_FAILURE);
 
-    // Create the image
+    // Create the image.
     mlx_image_t* img = mlx_new_image(mlx, 128, 128);
 
-    // For each pixel in our image set it to 255, keep in mind that each pixel is 4 bytes (a.k.a 32-Bit) in width.
+    // Set the channels of each pixel in our image to the maximum value of 255. 
     memset(img->pixels, 255, img->width * img->height * BPP);
 
-    // Draw the image
+    // Draw the image.
     mlx_image_to_window(mlx, img, 0, 0);
 
-    // Run the main loop and terminate on quit    
+    // Run the main loop and terminate on quit.  
     mlx_loop(mlx);
     mlx_terminate(mlx);
 

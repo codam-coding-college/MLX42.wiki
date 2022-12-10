@@ -2,7 +2,7 @@ Welcome to the MLX42 wiki!
 
 # Why was MLX42 developed?
 
-MLX42 is the proposed successor to the MiniLibX library which was written and by Olivier Crouzet, almost 20 years ago back in Epitech.
+MLX42 is the proposed successor to the MiniLibX library which was written by Olivier Crouzet, almost 20 years ago back in Epitech.
 
 Most students agree that the library is written in a, well, subpar state and isn't the most optimal in terms of usability and documentation.
 

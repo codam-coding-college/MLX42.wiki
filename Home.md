@@ -70,12 +70,12 @@ Since the removal of the norme this repo follows a coding style that should be r
 
 ## General code style
 
-- Each file must have a 42 code header.
+- Each file must have the header that you see throughout the lib.
 - If a file has mulitple functions of which some are in the internal header and others in the public header. They must be divided with a comment stating what is 'public' or 'private' with the private ones being at the top and public at the bottom. This is to clearly distinct what is where.
 - For value types use the types defined in `stdint.h`.
 - The pointer symbol must be ATTACHED to the TYPE! `void* ptr` instead of `void *ptr`
 - Typedefs, except for function ptrs, must end with `_t`.
-- Bracket on a newline!!! This is not java...
+- Bracket on a newline!!! This is not java, javascript, ...
 
 ### General writing
 

@@ -33,7 +33,7 @@ typedef struct mlx_image
 ```
 
 It holds the `width`, `height` and `pixels`. However images can have instances, that is, copies of itself that share the same pixel buffer.
-This makes it easy to make for instance, a row of trees. They all hold the same pixel information, just different locations. Additionally the entire image can be toggled for rendering via the `enabled` boolean.
+This makes it easy to make, for instance, a row of trees. They all hold the same pixel information, just different locations. Additionally the entire image can be toggled for rendering via the `enabled` boolean.
 
 All that is needed is to call the `mlx_image_to_window` function to create a new copy/instance. However its also possible to move the location of individual image instances quite easily:
 
@@ -45,7 +45,7 @@ img->instances[0].y += 5;
 
 ## Transparency
 In regards to transparency, aka the `z` value, use `mlx_set_instance_depth` to set the z/depth value of the image.
-The z value determines the depth of the image, as in, is it in the foreground or background.
+The z value determines the depth of the image (as in where it's located in the foreground or background).
 
 If two instances are on the same z layer and are transparent, the transparency breaks and the instances cut off each other.
 To prevent this by default any new instances put onto window will be on their own layer.

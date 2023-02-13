@@ -5,7 +5,7 @@ See copyright and license notice in the root project for more information.
 
 </br>
 <div align="center">
-  <img src="./assets/logo.png" alt="42MLX_Logo">
+  <img src="https://user-images.githubusercontent.com/63303990/150698103-7e908ff3-abf8-4b0f-ad54-07a76b6c45e2.png" alt="42MLX_Logo">
 </div>
 <div align="center" style="margin-top: 8px;">
   <sub>Written by <a href="https://portfolio.w2wizard.dev/">W2.Wizard</a> for the 42 Network</sub>

@@ -1,9 +1,47 @@
-Welcome to the MLX42 wiki!
+<!----------------------------------------------------------------------------
+Copyright @ 2021-2022 Codam Coding College. All rights reserved.
+See copyright and license notice in the root project for more information.
+----------------------------------------------------------------------------->
 
-# Why was MLX42 developed?
+</br>
+<div align="center">
+  <img src="./assets/logo.png" alt="42MLX_Logo">
+</div>
+<div align="center" style="margin-top: 8px;">
+  <sub>Written by <a href="https://portfolio.w2wizard.dev/">W2.Wizard</a> for the 42 Network</sub>
+</div>
+</br>
+
+<div align="center">
+    <h1>Welcome to the MLX42 documentation</h1>
+</div>
+
+# Introduction
+
+MLX42 is a performant, easy to use, cross-platform windowing library to create
+graphical applications without having to work directly with the native Windowing 
+Framework of the given operating system.
+
+Additionally it provides primitive tools for drawing onto the window such as
+displaying images from disk or creating a drawing surface to draw pixels on.
+
+---
+
+## Toc
+
+* [Basics](./Basics.md)
+* [Colors](./Colors.md)
+* [Functions](./Functions.md)
+* [Hooks](./Hooks.md)
+* [Images](./Images.md)
+* [Input](./Input.md)
+* [Shaders](./Shaders.md)
+* [Textures](./Textures.md)
+* [XPM42](./XPM42.md)
+
+---
 
 MLX42 is the proposed successor to the MiniLibX library which was written by Olivier Crouzet, almost 20 years ago back in Epitech.
-
 Most students agree that the library is written in a, well, subpar state and isn't the most optimal in terms of usability and documentation.
 
 While it is "stable" and does compile there are many pitfalls with the library including the lack of good documentation, weird function prototypes and/or slow performance, e.g: putpixel. Additionally it is pretty much no longer truly being maintained nor is it open-source with the exception of the Linux version. Which I consider to not be the solution as its not using the native UI Framework and is just a different iteration of MiniLibX same goes for the Swift version. They aren't the solution to the problem, just different flavors of the same thing.
@@ -12,7 +50,7 @@ Most of my 42 peers simply stated that "it is what it is" once I discovered this
 
 In my eyes, the 42 Network deserves high quality tools to teach people properly.
 
-# What does it improve? What makes it "better"
+## What does it improve? What makes it "better"
 
 A list of improvements include:
 * It is easy and straight-forward to install & compile.
@@ -28,25 +66,85 @@ A list of improvements include:
     * Universal enums for keycodes, mouse buttons, no more searching what keycode is for what OS.
     * Easy input handling, no more 3 different types of inputs (Events, masks, hooks). Just a single hook or if statement.
     * Custom XPM image format (XPM42).
-    * An actual efficient `mlx_putpixel` function.
+    * An actual efficient `mlx_put_pixel` function.
     * Ability to retrieve the delta time, now you can make fancy interpolations. 
     * Ability to retrieve monitor width and height as well getting and setting window position.
     * Ability to focus the window.
     * Ability to resize the window.
 
-# F.A.Q
+## Support
 
-Q: **_"ItS NoT In ThE SuBjeCt!"_**
+Currently supported operating systems:
+| Operating system 	| Version                                     	|
+|------------------	|---------------------------------------------	|
+| `Windows NT`      | Windows 7 - Windows 11                      	|
+| `MacOS`           | Mojave - Monterey (Including Apple Silicon) 	|
+| `Linux`           | Anything running X11 / Wayland              	|
 
-A: So what ? Subjects can change and so if something is not working correctly it should be replaced. Sure you can argue this point but you can also be the reason that it CAN be in the subject instead. Have an open mind :)
+## Initialization
+
+The very first step for initialization is to execute the mlx_init function.
+It is responsible for setting up the GLFW windowing library which 
+creates a connection between your software and the display. It also loads the 
+OpenGL function pointers, compiling the shaders and more.
+
+It returns a mlx_t* which is a structure containing the current window instance.
+With this instance you can manipulate, hook onto and control what happens inside 
+your window instance. For example you would use it to send graphical instructions such as 
+creating an image, which is used to display pixel data. You can also detect key
+interactions such as checking if the W, A, S or D key is currently being pressed.
+
+| Function          | Description                                                  |
+|-------------------|--------------------------------------------------------------|
+| `mlx_init()`      | Initialize and run a new window instance.                    |
+| `mlx_loop()`      | Keep the window open as long as a shutdown is not requested. |
+| `mlx_terminate()` | Destroy and clean up all images and mlx resources.            |
+
+If mlx_init() fails to set up the connection to the graphical system, it will
+return NULL, otherwise a non-null pointer is returned as a handle for the window.
+
+## Linking
+
+In order to use the functions in MLX, you'll need to link it with your application.
+
+To do this, simply add the following arguments at the linking stage:
+| Operating System | Flags                                                         |
+|------------------|---------------------------------------------------------------|
+| `Windows NT`     | -lglfw3 -lopengl32 -lgdi32                                    |
+| `MacOS`          | -lglfw(3) -framework Cocoa -framework OpenGL -framework IOKit |
+| `Linux`          | -ldl -lglfw(3) -pthread -lm                                   |
+
+**NOTE: For some UNIX systems the flag for glfw might be with or without a 3 at the end.**
+
+## Debugging
+
+MLX was designed with ease of debugging in mind, therefore if the project is built with
+**cmake -DDEBUG=1** it will keep in the assertion macros and notify you of any bad input 
+given to functions. Additionally it comes with its own runtime error checking via
+**mlx_errno** and **mlx_strerror** to properly identify what went wrong during the runtime 
+of the library.
+
+## Notes
+
+Keep in mind that while technically MLX42
+does support multiple window instances it currently has no functional support for
+it. That is, no proper way of handling multiple windows.
+
+---
+
+## F.A.Q
+
+Q: **_"It'S NoT In ThE SuBjeCt!"_**
+
+A: So what? Subjects can change and so if something is not working correctly it should be replaced. Sure you can argue this point but you can also be the reason that it CAN be in the subject instead. Have an open mind :)
 
 Q: **_"Ok, so, can I use it ?"_**
 
-A: Officially, _no_. However, ask your head of studies first before about using it, see what they think. Some students might be evangelical enthusiasts about what is stated in the subject and are technically in every right to fail you as long as this library is not endorsed, if you were to ask me (W2) then yes why not?
+A: Officially, _no_. However, ask your head of studies first about using it, see what they think. Some students might be evangelical enthusiasts about what is stated in the subject and are technically in every right to fail you as long as this library is not endorsed, if you were to ask me (W2) then yes why not?
 
 Q: **_"Is it faster?"_**
 
-A: From my personal projects there was a considerable peformance gain, especially when compiled with `-Ofast`. Projects such as FDF could rotate their maps mind blowingly smooth and even larger maps with a width and height of 1000+ points moved rotated relatively smooth, in short, yes.
+A: From my personal projects there was a considerable peformance gain, especially when compiled with `-Ofast`. Projects such as FDF could rotate their maps mindblowingly smooth and even larger maps with a width and height of 1000+ points moved/rotated relatively smooth, so in short, yes.
 
 Q: **_"Can I just drag and drop it into my old project and just not do anything?"_**
 
@@ -54,7 +152,7 @@ A: Well, um uh, no ?? That's not how libraries work. Sure they target and do sor
 
 Q: **_"We should be able to deal with the fact that MiniLibX is not perfect, it is by design and makes us better programmers."_**
 
-A: Struggle does bring out the best in most people but it is also not ideal in this case. I think so at least, that its really expected that libraries that are publicly available should be usable, stable, easy to use and well documented. Nobody uses a library because it is annoying to work with it and afterwards think to themselves they have learned something after they are done struggling. The only thing people learn from this is how to navigate around the short comings instead.
+A: Struggle does bring out the best in most people but it is also not ideal in this case. I think so at least, that it's really expected that libraries that are publicly available should be usable, stable, easy to use and well documented. Nobody uses a library because it is annoying to work with and afterwards think to themselves they have learned something after they are done struggling. The only thing people learn from this is how to navigate around the shortcomings instead.
 
 Q: **_"Why not use some other library? Why this one and not any other library."_**
 
@@ -63,108 +161,3 @@ A: It is your choice what to use! I wrote this in my free time in an attempt to 
 Q: **_"Do you hate MiniLibX? Is this some personal vendetta, do you work for the CIA ?"_**
 
 A: No, I just want to improve 42, that's it.
-
-# Repo code style
-
-Since the removal of the norme this repo follows a coding style that should be respected to keep it readable and easily maintainable.
-
-## General code style
-
-- Each file must have the header that you see throughout the lib.
-- If a file has mulitple functions of which some are in the internal header and others in the public header. They must be divided with a comment stating what is 'public' or 'private' with the private ones being at the top and public at the bottom. This is to clearly distinct what is where.
-- For value types use the types defined in `stdint.h`.
-- The pointer symbol must be ATTACHED to the TYPE! `void* ptr` instead of `void *ptr`
-- Typedefs, except for function ptrs, must end with `_t`.
-- Bracket on a newline!!! This is not java, javascript, ...
-
-### General writing
-
-#### Bad example
-When writing code in a function try to create evenly spaced sections of code, it should read like paragraphs.
-The example below is dense, ugly, unreadable and has no clear sections as to what is what, ew!
-
-```c
-glActiveTexture(GL_TEXTURE0);
-glGenVertexArrays(1, &(context->vao));
-glGenVertexArrays(1, &(context->vao));
-glGenBuffers(1, &(context->vbo));
-glBindVertexArray(context->vao);
-glBindBuffer(GL_ARRAY_BUFFER, context->vbo);
-glVertexAttribPointer(0, 3, GL_FLOAT, GL_FALSE, sizeof(t_vert), NULL);
-glEnableVertexAttribArray(0);
-glVertexAttribPointer(1, 2, GL_FLOAT, GL_FALSE, sizeof(t_vert), (void *)(sizeof(float) * 3));
-glEnableVertexAttribArray(1);
-glEnable(GL_DEPTH_TEST);
-glEnable(GL_BLEND);
-glBlendFunc(GL_SRC_ALPHA, GL_ONE_MINUS_SRC_ALPHA);
-glUniform1i(glGetUniformLocation(context->shaderprogram, "OutTexture"), 0);
-glfwSetWindowSizeCallback(mlx->window, &mlx_on_resize);
-mlx_on_resize(mlx->window, mlx->width, mlx->height);
-```
-
-#### Good Example
-In comparison we can see certain things happen in their own 'paragraphs' so to say.
-First we create the buffer, set the layout, ...
-
-Some lines can have comments that can be useful and provide a quick basic idea what is
-happening, of course, not every line needs to have obvious comments. They should
-rather be there to explain why or what we do in specific cases.
-
-```c
-glActiveTexture(GL_TEXTURE0);
-glGenVertexArrays(1, &(mlxctx->vao));
-glGenVertexArrays(1, &(mlxctx->vao));
-glGenBuffers(1, &(mlxctx->vbo));
-glBindVertexArray(mlxctx->vao);
-glBindBuffer(GL_ARRAY_BUFFER, mlxctx->vbo);
-
-// Vertex XYZ coordinates
-glVertexAttribPointer(0, 3, GL_FLOAT, GL_FALSE, sizeof(vertex_t), NULL);
-glEnableVertexAttribArray(0);
-
-// UV Coordinates
-glVertexAttribPointer(1, 2, GL_FLOAT, GL_FALSE, sizeof(vertex_t), (void *)(sizeof(float) * 3));
-glEnableVertexAttribArray(1);
-
-glEnable(GL_BLEND);
-glEnable(GL_DEPTH_TEST);
-glBlendFunc(GL_SRC_ALPHA, GL_ONE_MINUS_SRC_ALPHA);
-glUniform1i(glGetUniformLocation(mlxctx->shaderprogram, "OutTexture"), 0);
-
-// NOTE: Call manually once to calculate View Projection Matrix
-glfwSetWindowSizeCallback(mlx->window, &mlx_on_resize);
-mlx_on_resize(mlx->window, mlx->width, mlx->height);
-```
-
-## Functions
-
-- The functions must have something to do in regards to the file name, e.g: xpm.c has functions regarding xpm's.
-- Each file can have any amount of functions, try to keep it reasonable! Try to keep it under 6 for instance.
-- Function names must be written in snake_case.
-- Functions have no line limit, however they shouldn't try to fullfill a specific task entirely in one go if it means a lot of code, try to split up the responsiblities.
-- Functions must start with the prefix `mlx_`.
-- Additionlly they should be named in a way that efficiently describes what their main task is and shouldn't be `mlx_super_long_names_that_take_up_a_lot_of_space`.
-- Returns must have brackets e.g: `return (var);`
-- Returns may use the comma operator. E.g: Free and error in one line.
-- Functions that get used multiple times should have a Doxygen comment on them, one time functions may or may not have them if it helps explain the function itself.
-- All public functions, that is the end-user can access them MUST have doxygen documentation!
-
-## Variables
-
-- Single line definitions are allowed as well as multiple declarations in one line.
-- Try to keep the variable count to a minimum, don't create redundant variables if the answer can be simplified.
-- Variables in functions should not be indented with tabs, just spaces `const int32_t i = 0;`
-
-## Structs
-
-- Struct names should be prefixed with `mlx_` to avoid type collisions with what the user might have.
-- Variables in a struct must be indented with tabs:
-```c
-typedef struct mlx_texture
-{
-    uint32_t	width;
-    uint32_t	height;
-    uint8_t*	pixels;
-    uint8_t	bytes_per_pixel;
-}   mlx_texture_t;
-```

@@ -29,15 +29,15 @@ displaying images from disk or creating a drawing surface to draw pixels on.
 
 ## Toc
 
-* [Basics](./Basics.md)
-* [Colors](./Colors.md)
-* [Functions](./Functions.md)
-* [Hooks](./Hooks.md)
-* [Images](./Images.md)
-* [Input](./Input.md)
-* [Shaders](./Shaders.md)
-* [Textures](./Textures.md)
-* [XPM42](./XPM42.md)
+* [Basics](https://github.com/codam-coding-college/MLX42/wiki/Basics)
+* [Colors](https://github.com/codam-coding-college/MLX42/wiki/Colors)
+* [Functions](https://github.com/codam-coding-college/MLX42/wiki/Functions)
+* [Hooks](https://github.com/codam-coding-college/MLX42/wiki/Hooks)
+* [Images](https://github.com/codam-coding-college/MLX42/wiki/Images)
+* [Input](https://github.com/codam-coding-college/MLX42/wiki/Input)
+* [Shaders](https://github.com/codam-coding-college/MLX42/wiki/Shaders)
+* [Textures](https://github.com/codam-coding-college/MLX42/wiki/Textures)
+* [XPM42](https://github.com/codam-coding-college/MLX42/wiki/XPM42)
 
 ---
 

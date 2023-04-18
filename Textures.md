@@ -73,9 +73,10 @@ int32_t	main(void)
 
 	mlx_loop(mlx);
 
-	// Optional, terminate will clean up any leftovers, this is just to demonstrate.
 	mlx_delete_image(mlx, img);
 	mlx_delete_texture(texture);
+
+        // Optional, terminate will clean up any leftover images (not textures!)
 	mlx_terminate(mlx);
 	return (EXIT_SUCCESS);
 }

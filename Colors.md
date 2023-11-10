@@ -61,6 +61,8 @@ In this small example we will create a white image:
 
 ```c
 #include "MLX42/MLX42.h"
+#include <stdlib.h>
+#include <string.h>
 #define BPP sizeof(int32_t)
 
 int32_t	main(void)

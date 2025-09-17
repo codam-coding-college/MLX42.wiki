@@ -68,7 +68,7 @@ mlx_image_t* mlx_new_image(mlx_t* mlx, uint16_t width, uint16_t height)
 
 ```c
 // Creates a new instance/copy of an already existing image.
-int32_t mlx_image_to_window(mlx_image_t* img, int32_t x, int32_t y)
+int32_t mlx_image_to_window(mlx_t* mlx, mlx_image_t* img, int32_t x, int32_t y);
 ```
 
 ```c
